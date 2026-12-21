@@ -36,9 +36,9 @@ jobs:
           echo '661b7f33f5e673426b1f3fc0e3f2a2bfdc9d8cd94c4dad4a9aac61c43c670077  site/media/b-act-10k-demo-30fps.mp4' | sha256sum -c -
           gh release download rua-p02-v1 --repo EAI-Course-2026/eai_project --pattern P02-combined.mp4 --dir site/media
           echo '8ead05357c60104a0acd4f84921a3331969626a063ff3e440a44d2f48cfc7aa5  site/media/P02-combined.mp4' | sha256sum -c -
-          gh release download demo-motion-v1 --repo PerryChen222/eai_project --pattern pose.mp4 --pattern track.mp4 --dir site/media
-          echo 'e2eff15292325d89e3438231144621df78dc462ec5d4c567f2d7ebb093fb9944  site/media/pose.mp4' | sha256sum -c -
-          echo 'bf86be53412decc2da00d7f3860c7055cf227a079bb648705dec0a0d8329521d  site/media/track.mp4' | sha256sum -c -
+          gh release download demo-motion-v2 --repo PerryChen222/eai_project --pattern pose-2x.mp4 --pattern track-2x.mp4 --dir site/media
+          echo 'a138cf7f3cf9c145619d3c18fff7265e07c972ec11f1c55142907493127347c5  site/media/pose-2x.mp4' | sha256sum -c -
+          echo 'e185186a1831b58fe1d64e611cb2b34fe21f667bfb3fedcaa2c6084579bd4ec5  site/media/track-2x.mp4' | sha256sum -c -
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
