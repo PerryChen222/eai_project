@@ -64,7 +64,7 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 </style></head>
 <body><div id="deck"><header><nav aria-label="汇报章节">
 <button data-to="1">概览</button><button data-to="2">01 指令和示例跟随</button><button data-to="4">02 模仿学习</button><button data-to="9">03 Robot-Use Agent</button><button data-to="14">总结与展望</button></nav>
-<div class="tools"><a href="https://eai-course-2026.github.io/eai_project/story/index.html" target="_blank" rel="noopener">技术报告 ↗</a><button id="present" title="P">演讲者模式</button><button id="noteBtn" title="N">讲稿</button><button id="full" title="F">全屏</button></div></header>
+<div class="tools"><a href="https://eai-course-2026.github.io/eai_project/story/index.html" target="_blank" rel="noopener">技术报告 ↗</a><button id="full" title="F">全屏</button></div></header>
 <main>
 <section id="cover" data-sec="16" data-ref="policy-eval">
 <div class="hero"><div class="heroText"><div class="mono">复旦大学　具身智能引论</div>
@@ -350,7 +350,8 @@ const parse=()=>go(parseInt(location.hash.slice(1),10)||1);
 window.onhashchange=parse;
 all('[data-to]').forEach(b=>b.onclick=()=>go(+b.dataset.to));
 $('#prev').onclick=()=>go(page);$('#next').onclick=()=>go(page+2);
-$('#noteBtn').onclick=()=>{if(hasSpeaker())speaker.focus();else notes.hidden=!notes.hidden};$('#dismiss').onclick=()=>notes.hidden=true;
+function toggleNotes(){if(hasSpeaker())speaker.focus();else notes.hidden=!notes.hidden}
+$('#dismiss').onclick=()=>notes.hidden=true;
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('请使用浏览器的全屏命令。')}};
 document.onfullscreenchange=()=>{scale();$('#full').textContent=document.fullscreenElement?'退出全屏':'全屏'};
 document.addEventListener('keydown',e=>{
@@ -361,7 +362,7 @@ document.addEventListener('keydown',e=>{
  else if(['arrowleft','pageup','arrowup'].includes(k))go(page);
  else if(k==='home')go(1);else if(k==='end')go(slides.length);
  else if(k==='p')showPresenter();else if(k==='t'&&hasSpeaker()&&!e.repeat)toggleClock();
- else if(k==='n')$('#noteBtn').click();else if(k==='f')$('#full').click();
+ else if(k==='n')toggleNotes();else if(k==='f')$('#full').click();
  else if(k==='escape')notes.hidden=true;
  else if(k===' ')perform();else if(k==='r'&&movies().length)perform(true);
  else return;e.preventDefault();e.stopPropagation()
@@ -382,7 +383,7 @@ function showPresenter(){
  if(hasSpeaker()){speaker.focus();return}
  notes.hidden=true;
  const w=window.open('','_blank','popup=yes,width=1240,height=820,resizable=yes,scrollbars=yes');
- if(!w||w.closed){alert('请允许此页面打开弹出窗口，再点“演讲者模式”。');return}
+ if(!w||w.closed){alert('请允许此页面打开弹出窗口，再按 P。');return}
  speaker=w;
  const doc=w.document;
  doc.title='RUA-101 · 演讲者视图';
@@ -477,7 +478,6 @@ function showPresenter(){
  const el=id=>doc.getElementById(id);
  const put=(id,value)=>{if(el(id).textContent!==value)el(id).textContent=value};
  const paint=(id,state)=>{el(id).classList.toggle('late',state===2);el(id).classList.toggle('warning',state===1)};
- $('#noteBtn').hidden=true;$('#present').textContent='演讲者窗口 ↗';
  let videos=[], shownPage=-1, lastUpdate=0, tickID;
  function refreshSize(){
   for(const id of ['here','soon']){
@@ -623,14 +623,13 @@ function showPresenter(){
  function endSession(){
   clearInterval(tickID);
   if(speaker!==w)return;
-  renderNotes=null;speaker=null;$('#noteBtn').hidden=false;$('#present').textContent='演讲者模式'
+  renderNotes=null;speaker=null;
  }
  w.addEventListener('pagehide',endSession,{once:true});
  renderNotes=refresh;refresh();
  tickID=setInterval(()=>{if(w.closed||speaker!==w)endSession();else tick()},100);
  w.focus()
 }
-$('#present').onclick=showPresenter;
 window.addEventListener('pagehide',()=>{if(hasSpeaker())speaker.close()});
 
 parse();
