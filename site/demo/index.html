@@ -17,7 +17,7 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 #agent .panel{align-items:stretch;gap:40px;padding:34px 36px}.roles{width:590px;display:flex;flex-direction:column;justify-content:center}.role{display:flex;align-items:flex-start;gap:25px;padding:22px 0}.role+.role{border-top:1px solid var(--rule)}.role .mono{font-size:30px;font-weight:580;padding-top:2px}.role p{font-size:23px}.role h3{font-size:27px;margin-bottom:4px}.decision{flex:1;padding:29px 33px;border-radius:6px;background:#f6f9fb;border:1px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between}.decision .flex{gap:10px}.decision button{font-size:22px;border:1px solid var(--rule);background:white;border-radius:6px;padding:10px 18px}.decision button.chosen{color:var(--teal);border-color:#69ada3;background:#e5f5f0;font-weight:640}.decision #action{min-height:133px}.decision .meta{font-size:18px}.decision h3{font-size:28px}
 #trial figure{width:485px}#trial .panel{gap:34px}#trial .copy{min-width:0}table{border-collapse:collapse;width:100%;font-size:22px;color:#29364a;margin:20px 0}th,td{padding:18px 14px;text-align:left;border-bottom:1px solid var(--rule)}th{font-size:19px;font-weight:520;color:#475569;background:#f6f8fa}td:last-child,th:last-child{text-align:right}td:last-child{font:650 27px var(--mono);white-space:nowrap}tbody tr:last-child{background:#ecf8f5}#trial p{font-size:23px}#trial .meta{font-size:19px}
 #cost .panel{padding:25px 37px}.legend{gap:28px;font-size:20px;color:var(--sub)}.legend span:before{content:'';display:inline-block;width:20px;height:14px;margin-right:9px;border-radius:2px;background:var(--teal)}.legend span:nth-child(2):before{background:#bcd2fa}.legend span:nth-child(3):before{background:#edf1f6}.chart{display:grid;grid-template-columns:230px 1fr 100px;align-items:center;gap:17px 20px;font-size:22px}.track{background:#edf1f6;border-radius:4px;display:flex;height:47px;overflow:hidden}.track span{display:grid;place-items:center;background:var(--teal);color:white;font:600 22px var(--mono)}.track span+span{background:#bcd2fa;color:#1b407d}.time{text-align:right}.chart small{font-size:18px;color:var(--sub)}.chart small:last-of-type{text-align:right}
-#smile .graph{width:478px;padding:17px 20px}#smile .panel{gap:46px}#smile .copy h3{font-size:28px}#smile .copy p{font-size:24px}#smile .copy div+div{margin-top:17px;padding-top:17px}#smile .minor{display:block;margin:15px auto 0}.run .eye{animation:eye .35s both}.run .right{animation-delay:1.35s}.run .arc{stroke-dasharray:1;animation:arc 2.45s 2.85s linear both}.run .tip{animation:travel 5.3s linear forwards}@keyframes eye{from{opacity:0}to{opacity:1}}@keyframes arc{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes travel{0%,5%{transform:translate(145px,68px)}26%,31%{transform:translate(310px,68px)}54%{transform:translate(95px,155px)}65.5%{transform:translate(161.25px,205.625px)}77%{transform:translate(227.5px,222.5px)}88.5%{transform:translate(293.75px,205.625px)}99%{transform:translate(360px,155px);opacity:1}100%{opacity:0}}
+
 #notes{position:absolute;bottom:64px;right:50px;background:#112129f7;color:white;font-size:24px;line-height:1.65;padding:30px 36px;width:785px;border-radius:10px;box-shadow:0 14px 55px #0004;z-index:5}#notes b{display:block;color:#9ce1d2;margin-bottom:9px}#notes button{float:right;color:white}#notes button:hover{background:#475569}#notes p{color:white}#notes small,#notes a{color:#c5dbdf;font-size:18px;display:block;margin-top:12px}#notes a{text-decoration:underline}#notes a:hover{background:#203a43}#err{position:absolute;left:60px;bottom:62px;z-index:6;background:#fff1dc;color:#803216;font-size:20px;padding:10px 20px}
 @media print{@page{size:15in 8.4375in;margin:0}body{overflow:visible;background:white}#deck{position:static;transform:none;height:auto;overflow:visible}main{height:auto}section,section[hidden]{display:flex!important;height:800px;break-after:page}header,footer,#bar,#notes,#err,button.minor{display:none!important}*{print-color-adjust:exact}}
 #motion figure:first-child video{width:706px}#motion figure:nth-child(2) video{width:223px}#act video{width:1018px}#p02 video{width:1120px}
@@ -45,6 +45,15 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 .finding p{font-size:21px;color:var(--sub);line-height:1.48}
 .nextstudy{padding-block:18px;background:#f0f5fc;border-radius:6px}
 .nextstudy b{color:var(--blue)}.nextstudy p{color:#24334e;font-size:23px;line-height:1.5}
+
+.hero .constraint{font-size:25px;color:#c0e7dd;margin-top:16px}.hero p{margin-top:45px}
+#agent .routing{width:645px;align-self:center}#agent .decision{padding:32px}#agent .decision button{font-size:21px;padding-inline:15px}#agent .decision .flex{justify-content:space-between}
+#cost .chart{grid-template-columns:200px 1fr 120px 158px;font-size:23px}#stats small:nth-child(n+3),.tokens{text-align:right}.tokens{font-weight:650;color:var(--teal)}#cost .meta{font-size:19px}
+#workbench .panel{gap:36px;padding:20px 27px}.screen{position:relative;width:840px;flex-shrink:0}.screen img{width:100%;display:block}
+.screen i{position:absolute;border:4px solid #00be98;border-radius:7px;transition:top .24s,height .24s;box-shadow:0 0 0 1px #fff,0 0 12px #00544435;left:3.8%;width:92.3%;top:14.2%;height:39.1%}
+.screen[data-focus="1"] i{top:53.7%;height:30.4%}.screen[data-focus="2"] i{top:84.3%;height:8%}
+.workinfo{flex:1}.workinfo h3{margin-bottom:22px}.features{display:grid;gap:9px}.features button{display:grid;gap:6px;text-align:left;border-left:4px solid transparent;padding:10px 12px 10px 19px;border-radius:0 5px 5px 0}
+.features b{font-size:24px}.features span{font-size:21px;color:#475569}.features button[aria-pressed=true]{background:#eaf7f4;border-color:var(--teal);color:var(--teal)}#workbench .meta{font-size:19px;margin-top:20px;border-top:1px solid var(--rule);padding-top:16px}
 </style></head>
 <body><div id="deck"><header><nav aria-label="汇报章节">
 <button data-to="1">概览</button><button data-to="2">01 指令和示例跟随</button><button data-to="4">02 模仿学习</button><button data-to="9">03 Robot-Use Agent</button><button data-to="14">总结与展望</button></nav>
@@ -52,13 +61,13 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 <main>
 <section id="cover" data-sec="16" data-ref="policy-eval">
 <div class="hero"><div class="heroText"><div class="mono">复旦大学　具身智能引论</div>
-<h1>RUA-101</h1><h3>让大模型学会使用机械臂</h3><p>第 27 组　　苏祎成　 陈琪沛　 灵露</p></div>
+<h1>RUA-101</h1><h3>让大模型学会使用机械臂</h3><div class="constraint">低成本机械臂，有限算力，怎样抓准积木？</div><p>第 27 组　　苏祎成　 陈琪沛　 灵露</p></div>
 <div class="photo"><img src="../ood-failure-sheet.jpg" alt="腕部实拍，左侧夹指撞到蓝色积木"><span>积木左移 3 厘米后，夹指撞到了蓝块。</span></div></div>
 <div class="intro">
 <button data-to="2"><b><i class="teal">01</i>指令和示例跟随</b><span>追着标记移动，照着示例举手</span></button>
 <button data-to="4"><b><i class="blue">02</i>模仿学习</b><span>人放手以后，它能自己抓吗？</span></button>
 <button data-to="9"><b><i class="rust">03</i>Robot-Use Agent</b><span>换个起点，怎样让机械臂抓得更准？</span></button></div>
-<aside hidden data-cue="指向右图里压在蓝块上的夹指。">大家好，我们是第 27 组。我们把积木往左挪了三厘米，原本能抓住它的机械臂就撞上了积木。它能发现自己抓偏了，再想办法抓起来吗？</aside></section>
+<aside hidden data-cue="指向右图里压在蓝块上的夹指。">大家好，我们是第 27 组。用低成本机械臂和一台笔记本，我们能把积木抓多准？看右边，蓝块只往左挪了三厘米，夹指就撞上去了。它能自己纠正吗？</aside></section>
 
 <section id="motion" hidden data-sec="30" data-ref="guide">
 <h2><span>01</span>指令和示例跟随：追着标记移动，照着示例举手</h2>
@@ -115,11 +124,11 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 <aside hidden data-cue="指向绿色曲线末端。图来自 50 条中的一条，只展示夹爪这一维。每条示教都是一次完整抓放。">一次抓放能拆出很多样本。拿图里的六步举例，给模型看第六十八帧的画面和姿态，让它预测接下来的指令。为什么学绿线？因为模型要学会给执行臂发什么命令。这张图来自五十条红蓝积木示教，下一页真机演示用的是另外十四条固定位置的示教。</aside></section>
 
 <section id="act" hidden data-sec="23" data-ref="policy-demo">
-<h2><span>02</span>用 14 条示教训练 ACT，机械臂能自主抓放</h2>
+<h2><span>02</span>14 条示教后，ACT 原位抓放中位用时 11.53 秒</h2>
 <div class="panel col vidbox"><div class="row actname"><span><strong>ACT</strong>　Action Chunking with Transformers</span><span>根据双视角图像和关节状态，一次预测一段动作。</span></div>
 <video muted playsinline controls preload="auto" src="../media/b-act-10k-demo-30fps.mp4" aria-label="ACT 自主抓放，左顶视右腕视"></video>
-<div class="row actparams"><span><b>训练</b>　每批 8 个样本　每段 50 步　更新 10,000 次</span><span><b>真机</b>　每段执行 30 步，剩 2 步时开始计算下一段</span></div></div>
-<aside hidden data-cue="开口时按空格。固定起点，原速 16 秒。左边顶视，右边腕视。第 9 秒左右抬起，第 14 秒左右入盒。">现在人已经放手了。ACT 用 Transformer 看两路图像和关节状态，一次预测五十步动作。看右边，蓝块抬起来了。真机每段执行三十步，提前两步算下一段。再看左边，蓝块已经进盒了。换个起点呢？</aside></section>
+<div class="row actparams"><span><b>训练</b>　每批 8 个样本　每段 50 步　更新 10,000 次</span><span><b>真机</b>　执行 30 步，提前 2 步预取，本局命中 11/11</span></div></div>
+<aside hidden data-cue="立即按空格，原速 16 秒。11.53 秒是原位 9 次有效试验从启动到松爪的中位数。视频是另录的 r09，11 次预取都赶上了。">人已经放手了。ACT 一次预测五十步，实际执行三十步。还剩两步时，电脑就开始算下一段，所以动作很连贯。看左边，蓝块已经进盒了。原位测试中，从启动到松爪的中位时间只有十一秒半。换个起点呢？</aside></section>
 
 <section id="shift" hidden data-sec="22" data-ref="policy-eval">
 <h2><span>02</span>泛化性与局限：蓝块挪开 3 厘米，3 次都没抓住</h2>
@@ -143,65 +152,69 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 
 <section id="agent" hidden data-sec="22" data-ref="guide">
 <h2><span>03</span>如何增加泛化性：Robot-Use Agent</h2>
-<div class="panel"><div class="roles">
-<div class="role"><b class="mono teal">S2</b><div><h3>通用模型决定接下来做什么</h3><p>模型调用工具，读取结果，再选择移动、重测或停止。</p></div></div>
-<div class="role"><b class="mono blue">S1</b><div><h3>局部策略执行熟悉的动作</h3><p>ACT 已独立完成抓放。由模型在同一轮里调用 ACT，还需要验证。</p></div></div>
-<div class="role"><b class="mono">S0</b><div><h3>控制器执行并回读</h3><p>控制器检查关节限位、下发指令，再读取机械臂的实际位置。</p></div></div></div>
-<div class="decision"><div><h3>合爪后，再看一眼</h3><p>我们固定 DeepSeek，改变它能调用的工具，观察它能否在不同起点完成抓放。</p></div>
+<div class="panel"><figure class="routing">
+<svg viewBox="0 0 656 455" role="img" aria-label="DeepSeek 通过工具控制机械臂并接收反馈。ACT 已单独测试，虚线表示待验证的模型与 ACT 交接。">
+<defs><marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0f766e"/></marker><marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5478be"/></marker></defs>
+<g stroke="#a8d0c9" stroke-width="1.6" fill="#eff9f7"><rect x="12" y="5" width="555" height="94" rx="10"/><rect x="12" y="177" width="265" height="106" rx="10"/><rect x="12" y="357" width="555" height="94" rx="10"/></g>
+<rect x="302" y="177" width="265" height="106" rx="10" stroke="#a1b8df" fill="#f0f5ff" stroke-width="1.6"/>
+<g fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arrowGreen)"><path d="M145 99V173"/><path d="M145 283V353"/><path d="M567 405H611V51H571"/></g>
+<g fill="none" stroke="#5478be" stroke-width="2.4" marker-end="url(#arrowBlue)"><path stroke-dasharray="7 6" d="M434 99V173"/><path d="M434 283V353"/></g>
+<g text-anchor="middle"><g font-size="27" font-weight="650" fill="#143e3c">
+<text x="290" y="42">S2　DeepSeek 决策</text><text x="145" y="218">工具组</text><text x="434" y="218" fill="#235ec5">S1　ACT</text><text x="290" y="394">S0　设备控制</text></g>
+<g font-size="21" fill="#334155"><text x="290" y="76">选工具，判断是否重试</text><text x="145" y="258">SAM3 分割与几何定位</text><text x="434" y="258">预测连续动作</text><text x="290" y="429">驱动关节，低位纠偏，回读位置</text></g></g>
+<g font-size="19" fill="#0f766e"><text x="160" y="144">本次实测</text><text x="449" y="144" fill="#235ec5">待联调</text><text x="160" y="325">运动指令</text><text x="449" y="325" fill="#235ec5">独立实测</text><text x="637" y="230" style="writing-mode:vertical-rl" text-anchor="middle">图像与状态反馈</text></g></svg></figure>
+<div class="decision"><div><h3>合爪后，再看一眼</h3><p>蓝块有没有跟着夹爪抬起来？</p></div>
 <div class="flex"><button id="empty" aria-pressed="true" class="chosen">蓝块还在桌上</button><button id="held" aria-pressed="false">蓝块随夹爪升起</button></div>
 <div id="action" aria-live="polite"><h3 class="teal">退开，重新测量</h3><p>先张爪抬高，露出被挡住的蓝块。重新测量位置，再决定从哪里下探。</p></div>
-<div class="meta">决策示意。Harness 是模型用来观察和操作机械臂的工具与执行环境。</div></div></div>
-<aside hidden data-cue="空格可切换反馈。讲清这是一段决策示意，下一页才是实测。">这就是 Robot-Use Agent。DeepSeek 看结果、选工具，底层控制器负责动作。比如抓空了，就先退开，露出被遮挡的蓝块，再测一次。前面的 ACT 单独测过，这轮没有接入。我们要看，同一个模型拿到不同工具会怎样。</aside></section>
+<div class="meta">决策示意　·　虚线表示尚未验证的交接</div></div></div>
+<aside hidden data-cue="指左侧实线。空格可切换右侧的反馈。SAM3 提供分割结果，几何投影将像素换成基座坐标。">这次让 DeepSeek 选工具。左边这条实线是我们跑过的，先用 SAM3 找到蓝块，再通过相机标定算出位置，底层控制器负责运动。抓空了就退开重测。右边的 ACT 已经单独验证，交给模型调用是下一步。</aside></section>
 
 <section id="trial" hidden data-sec="24" data-ref="trial">
 <h2><span>03</span>同一个 DeepSeek，三组工具，21 局真机实验</h2>
 <div class="panel"><figure style="width:485px"><img src="../story/positions.png" alt="俯视图中 P01、P02、P03 三个蓝块起点及左上角的白盒"><figcaption>三个起点相距约 5 厘米，白盒不动。</figcaption></figure>
-<div class="copy"><h3>固定模型和三个起点，只改变工具组</h3>
+<div class="copy"><h3>DeepSeek-V4.1-Flash-1214</h3>
 <table><thead><tr><th>工具组</th><th>模型能做什么</th><th>成功入盒</th></tr></thead><tbody>
 <tr><td>Bare</td><td>读图、读写关节</td><td>0/3</td></tr>
 <tr><td>Minimal</td><td>相对移动，开合夹爪</td><td>0/9</td></tr>
 <tr><td>RUA Full</td><td>增加测距、绝对定位和低位纠偏</td><td class="teal">4/9</td></tr></tbody></table>
-<p>后两组每局最多用 50 条命令。<strong>完整工具组在三个起点都成功过</strong>，其余 5 局都耗尽了命令。</p>
-<p class="meta" style="margin-top:19px">成功标准为全程无人接触，机械臂退开后，蓝块完全在盒内、可见且稳定至少 3 秒。</p></div></div>
-<aside hidden data-cue="重点比较表中后两行。硬件或服务异常已剔除并补跑。样本量小，双侧 Fisher 检验 p 约为 0.082。">三组用的是同一个 DeepSeek。重点看后两组，每局都最多五十条命令。只能相对移动和开合夹爪时，九局都没完成。加上测量、定位和纠偏，九局有四局成功，三个起点都成功过。下面看其中一局。</aside></section>
+<p><strong>完整工具组在三个起点都成功过。</strong>其余 5 局均用完 50 条命令。</p>
+<p class="meta" style="margin-top:19px">每局最多 900 秒、5 轮抓取。后两组均限 50 条命令。</p></div></div>
+<aside hidden data-cue="验收要求无人接触，退开后蓝块完全在盒内、可见且稳定 3 秒。执行层统一限 50 条的是后两组。比较整套工具配置，双侧 Fisher 检验 p 约 0.082。">我们固定 DeepSeek，对比三组工具。重点看后两组，每局都最多五十条命令。只有相对移动和夹爪控制时，九局都没完成。加上定位和纠偏后，九局有四局成功，三个起点都成功过。剩下五局全部用光了命令。</aside></section>
 
 <section id="p02" hidden data-sec="40" data-ref="rollout">
 <h2><span>03</span>这一次，DeepSeek 第一抓就成功了</h2>
-<div class="panel col vidbox"><div class="row"><span>RUA Full　起点 P02</span><span>全程 23 条命令，实际约 232 秒</span></div>
+<div class="panel col vidbox"><div class="row"><span>RUA Full　P02　·　加速回放</span><span>19 次模型请求　23 条机器人命令　用时 232 秒</span></div>
 <video muted playsinline controls preload="auto" src="../media/P02-combined.mp4" aria-label="P02 起点，DeepSeek 通过完整工具抓取蓝块的加速回放"></video>
-<div class="row"><span>左侧为顶视，右侧为腕部相机。</span><span class="teal">加速回放，约第 28 秒到达盒口。</span></div></div>
-<aside hidden data-cue="翻到这里立即按空格。第 28 秒看盒口，直到机械臂退开再翻页。">左上角是白盒，蓝块在桌面中间。现在看右边，夹爪靠近蓝块时，腕部画面有一段几乎全被挡住了。模型要根据工具给的测量结果和动作反馈，决定下一步。到第十五条命令，这一局夹住了蓝块。再回到左边看，它把蓝块送到盒口，松开，退开。确认积木还在盒子里，这局才算成功。四次成功里，只有这一次第一抓就抓住了。</aside></section>
+<div class="row"><span>左为顶视，右为腕视。</span><span class="teal">底座微调 2 次，合爪前平面偏差约 1.15 毫米。</span></div></div>
+<aside hidden data-cue="立即按空格。约第 28 秒看盒口。两次微调累计 4 个编码器刻度，1.15 毫米是这局的反馈估算值。">先看左边的顶视图，模型要找到蓝块和白盒的位置。机械臂移到蓝块上方后挡住了视线，就要靠右边的腕部相机来确认。快到桌面时，底座又微调了两次。根据关节反馈，合爪前的平面偏差只剩一毫米左右。第十五条命令，夹住了。再看左边，越过盒沿，松爪，退开。等蓝块在盒内稳定三秒，这局才算成功。四次成功里，只有这一次第一抓就抓住了。</aside></section>
 
-<section id="cost" hidden data-sec="17" data-ref="case">
-<h2><span>03</span>四次成功里，三次都经历了重试</h2>
+<section id="cost" hidden data-sec="17" data-ref="costs">
+<h2><span>03</span>四次成功中，三局经历了重试</h2>
 <div class="panel col">
-<div class="row"><h3>每局 50 条命令，花在了哪里？</h3><div class="legend"><span>直到夹住</span><span>夹住之后</span><span>剩余额度</span></div></div>
-<div class="chart" id="stats"><small>成功局与起点</small><small>机器人命令数（条）</small><small>用时</small><div>P02　首抓成功</div><div class="track"><span style="width:30%">15</span><span style="width:16%">8</span></div><div class="time">232 秒</div><div>P03　一次重试</div><div class="track"><span style="width:54%">27</span><span style="width:22%">11</span></div><div class="time">521 秒</div><div>P01　退开重测</div><div class="track"><span style="width:60%">30</span><span style="width:22%">11</span></div><div class="time">545 秒</div><div>P03　多轮调整</div><div class="track"><span style="width:72%">36</span><span style="width:24%">12</span></div><div class="time">803 秒</div></div>
-<div class="wideNote"><b class="teal">差距主要在夹住之前</b><p>首抓成功局在第 15 条命令夹住，另三局要到第 27 至 36 条。夹住后只需 8 至 12 条。</p></div>
-<p class="meta">计时包括模型推理、取图和机械臂运动。有重试的三局，耗时约为首抓成功局的 2.2 至 3.5 倍。</p></div>
-<aside hidden data-cue="比较最短和最长的深绿色段。四行是完整工具组的四次成功，不是全部试验。">四次成功里，三次都靠重试。看深绿色，第一局十五条命令就夹住了，最慢那局用了三十六条。重试能救回任务，也要付出时间。</aside></section>
+<div class="row"><h3>每局最多 50 条命令</h3><div class="legend"><span>直到夹住</span><span>夹住之后</span><span>剩余额度</span></div></div>
+<div class="chart" id="stats"><small>成功局与起点</small><small>机器人命令数（条）</small><small>用时</small><small>总 Token（万）</small><div>P02　首抓成功</div><div class="track"><span style="width:30%">15</span><span style="width:16%">8</span></div><div class="time">232 秒</div><div class="tokens">49.4</div><div>P03　一次重试</div><div class="track"><span style="width:54%">27</span><span style="width:22%">11</span></div><div class="time">521 秒</div><div class="tokens">235</div><div>P01　退开重测</div><div class="track"><span style="width:60%">30</span><span style="width:22%">11</span></div><div class="time">545 秒</div><div class="tokens">265</div><div>P03　多轮调整</div><div class="track"><span style="width:72%">36</span><span style="width:24%">12</span></div><div class="time">803 秒</div><div class="tokens">685</div></div>
+<div class="wideNote"><b class="teal">最慢一局与首抓成功局相比</b><p>命令数约 <strong>2.1 倍</strong>，用时约 <strong>3.5 倍</strong>，Token 用量约 <strong>13.9 倍</strong>。</p></div>
+<p class="meta">四局均为成功记录。Token 含缓存输入，按实测总量取近似值。</p></div>
+<aside hidden data-cue="比较首尾两行。首抓局实测 494,083 Token，最慢一局约 685 万。这里只比较用量，不能直接按倍数推算费用。">四次成功里有三次重试。看首尾两行，最慢那局的命令数是首抓成功局的两倍，用时约三倍半，模型处理的 Token 却接近十四倍。重试的代价很高。</aside></section>
 
-<section id="smile" hidden data-sec="12" data-ref="outlook">
-<h2><span>03</span>换成画笑脸，模型还得知道何时抬笔</h2>
-<div class="panel"><figure class="graph">
-<svg viewBox="0 0 455 275" role="img" aria-label="笑脸手工规划示意，蓝色为落笔，灰色虚线为提笔移动">
-<path d="M145 68H310L95 155" stroke="#8291a6" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
-<g fill="#235ec5"><circle class="eye" cx="145" cy="68" r="12"/><circle class="eye right" cx="310" cy="68" r="12"/></g>
-<path class="arc" d="M95 155Q227.5 290 360 155" stroke="#235ec5" stroke-width="9" stroke-linecap="round" fill="none" pathLength="1"/><circle class="tip" r="6" fill="#d97706"/></svg>
-<figcaption>手工规划示意，虚线处提笔，蓝色处落笔。</figcaption><button class="minor" id="redraw">重放轨迹</button>
-</figure>
-<div class="copy"><div><h3>同一句“画一个笑脸”</h3><p>小组这次试画中，Astra 画出了笑脸，DeepSeek 没有完成。单次观察还不足以判断两者的整体表现。</p></div>
-<div><h3>怎么判断动作做对了？</h3><p>画两只眼睛时要落笔，换位置时要抬笔。要解释失败，还得核对笔尖高度、纸面位置和实际笔迹。</p></div>
-<div><p><strong>从抓积木到画笑脸，都要检查动作的实际结果。</strong></p></div></div></div>
-<aside hidden data-cue="轨迹为手工规划示意。试画结果来自组内描述，未找到对应实拍。">画笑脸也一样。笔尖有没有离开纸面，需要检查。这次试画 Astra 完成了，DeepSeek 没完成。这里放的是轨迹示意。</aside></section>
+<section id="workbench" hidden data-sec="12" data-ref="skydive-gui">
+<h2><span>03</span>把观察、定位和控制放进同一个窗口</h2>
+<div class="panel"><figure class="screen" data-focus="0"><img src="https://eai-course-2026.github.io/eai_project/story/skydive-workbench.png" alt="SO-101 视觉上位机截图，可查看顶视与腕视、控制机械臂并读取关节状态"><i></i></figure>
+<div class="workinfo"><h3>SkyDive 视觉工作台</h3>
+<div class="features">
+<button aria-pressed="true"><b>01　双视角观察</b><span>顶视找目标，腕视看夹爪</span></button>
+<button aria-pressed="false"><b>02　定位与控制</b><span>测距、路径预检与移动</span></button>
+<button aria-pressed="false"><b>03　执行反馈</b><span>查看关节位置、负载与电压</span></button>
+</div><p class="meta">界面截图 · 已通过离线测试<br>SkyDive 真机对照待完成</p></div></div>
+<aside hidden data-cue="空格切换截图高亮区域。这里是工作台截图，前面 21 局使用命令行。">同一套工具也能在这个窗口里用。上面看两路画面，下面测距、移动、查反馈。界面已通过离线测试，真机对照还没做。</aside></section>
 <section id="conclusion" hidden data-sec="27" data-ref="outlook">
 <h2><span>04</span>总结与展望</h2>
 <div class="panel col findings">
-<div class="finding"><b>模仿学习</b><div><h3>ACT 能稳定复现固定起点的抓放，但没能适应蓝块的位置变化。</h3><p>原位 9 次有效试验全部入盒。向左、向右、向前各挪 3 厘米后，3 次都没抓住。</p></div></div>
-<div class="finding"><b>工具与泛化</b><div><h3>有了测量、定位和纠偏工具，DeepSeek 在三个起点都成功过。</h3><p>每局最多 50 条命令。基础工具组 9 局均未成功，完整工具组 9 局成功 4 局。</p></div></div>
-<div class="finding"><b>重试成本</b><div><h3>首次抓空后仍能完成任务，但重试的几局耗时更长。</h3><p>4 次成功里有 3 次经历重试，耗时 521 至 803 秒。首次就抓住的一局用时 232 秒。</p></div></div>
-<div class="nextstudy"><b>未来展望</b><p>在相同的偏移位置，比较多位置示教和“模型先定位、ACT 再抓取”两种方案。进一步用强化学习训练模型判断何时重测、重试或停止。</p></div></div>
-<aside hidden data-cue="回扣开场的 3 厘米。多位置示教、联合调度 ACT 和智能体强化学习都是下一步计划。">回到开场那三厘米。ACT 学会了固定起点的抓放，换了位置却抓空了。配上测量和纠偏工具，DeepSeek 在三个起点都成功过，但重试很花时间。下一步，我们想比较多位置示教和模型先定位再交给 ACT 抓取这两种方案，也想让模型学会什么时候值得重试。谢谢大家。</aside></section>
+<div class="finding"><b>模仿学习</b><div><h3>ACT 在熟悉的位置抓得快，蓝块挪开后却抓偏了。</h3><p>原位 9/9，启动到松爪中位用时 11.53 秒。偏移 3 厘米后 0/3。</p></div></div>
+<div class="finding"><b>工具与泛化</b><div><h3>有了定位和纠偏工具，DeepSeek 在三个起点都成功过。</h3><p>基础工具组 0/9，完整工具组 4/9。</p></div></div>
+<div class="finding"><b>重试成本</b><div><h3>首次抓空后仍能完成任务，但重试更耗时。</h3><p>首抓成功用时 232 秒，其余三次成功用时 521 至 803 秒。</p></div></div>
+<div class="nextstudy"><b>下一步</b><p>让模型先定位，再交给 ACT 抓取。用同一组偏移位置，检验能否既抓得准，又抓得快。</p></div></div>
+<aside hidden data-cue="回扣开场的 3 厘米。联合调度仍待验证。后续还可以拆分测试单项工具的贡献。">回到开场那三厘米。ACT 在熟悉的位置抓得快，但换个位置容易抓空。DeepSeek 借助工具可以重新定位，也能重试，代价是慢。我们接下来想让模型先找准位置，再交给 ACT 抓取。还是用这三个偏移位置，看看能不能既抓得准，又抓得快。谢谢大家。</aside></section>
 </main>
 <footer><div class="flex"><b>RUA-101</b></div><div class="flex"><button id="prev">上一页</button><span id="count"></span><button id="next">下一页</button></div></footer>
 <div id="bar"></div><div id="notes" hidden><button id="dismiss">关闭</button><b></b><p></p><small></small><a target="_blank" rel="noopener"></a></div>
@@ -274,8 +287,12 @@ function changeBranch(held){
  $('#action').innerHTML=held?'<h3 class="teal">移到盒口，再松爪</h3><p>确认蓝块随夹爪移动后，把它送到白盒上方。松爪、退开，再看蓝块是否留在盒内。</p>':'<h3 class="teal">退开，重新测量</h3><p>先张爪抬高，露出被挡住的蓝块。重新测量位置，再决定从哪里下探。</p>';
 }
 $('#empty').onclick=()=>changeBranch(false);$('#held').onclick=()=>changeBranch(true);
-function redraw(){const s=$('#smile');s.classList.remove('run');void s.offsetWidth;s.classList.add('run');if(hasSpeaker()){let dup=speaker.document.getElementById('smile');if(dup){dup.classList.remove('run');void dup.offsetWidth;dup.classList.add('run')}}}
-$('#redraw').onclick=redraw;
+function focusArea(index){
+ const screen=$('#workbench .screen');
+ screen.dataset.focus=String(index);
+ all('.features button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+all('.features button').forEach((b,i)=>b.onclick=()=>focusArea(i));
 const movies=()=>[...slides[page].querySelectorAll('video')];
 function play(v){if(!v)return;if(v.error)v.load();$('#err').hidden=true;v.play().catch(e=>{if(!v.closest('section').hidden&&e.name!=='AbortError')$('#err').hidden=false})}
 all('video').forEach(v=>{
@@ -292,7 +309,7 @@ function perform(restart=false){
   case 'geometry':offset.value=+offset.value?0:7.7;setDistance();break;
   case 'pair':sweep();break;
   case 'agent':changeBranch($('#empty').classList.contains('chosen'));break;
-  case 'smile':redraw();break;
+  case 'workbench':focusArea((Number($('.screen').dataset.focus)+1)%3);break;
   default:go(page+2)
  }
 }
@@ -313,7 +330,7 @@ function go(n){
  $('#notes p').textContent=info.textContent;$('#notes small').textContent=info.dataset.cue;
  $('#notes a').href='https://eai-course-2026.github.io/eai_project/story/index.html#'+s.dataset.ref;$('#notes a').textContent='对应报告章节 ↗';
  $('#err').hidden=!movies().some(v=>v.error);
- if(s.id==='smile')redraw();
+ if(s.id==='workbench')focusArea(0);
  if(renderNotes)renderNotes();
  try{history.replaceState(null,'','#'+n)}catch{}
 }
@@ -344,7 +361,7 @@ const hasSpeaker=()=>!!speaker&&!speaker.closed;
 const talkTime=()=>clockBank+(clockStart===null?0:performance.now()-clockStart)/1000;
 const plan=slides.map(s=>Number(s.dataset.sec)), aim=plan.reduce((a,b)=>a+b,0);
 const pad=n=>String(n).padStart(2,'0');
-const actions={geometry:'对比夹爪偏移',pair:'演示双臂跟随',agent:'切换抓取结果',smile:'重放轨迹'};
+const actions={geometry:'对比夹爪偏移',pair:'演示双臂跟随',agent:'切换抓取结果',workbench:'切换高亮区域'};
 function toggleClock(){
  if(clockStart===null)clockStart=performance.now();
  else{clockBank=talkTime();clockStart=null}
@@ -504,6 +521,12 @@ function showPresenter(){
    el('elbow').value=elbow.value;
    const nodes=doc.querySelectorAll('.forearm');
    all('.forearm').forEach((n,i)=>{const v=n.getAttribute('transform');if(v!==nodes[i].getAttribute('transform'))nodes[i].setAttribute('transform',v)})
+  }else if(id==='workbench'){
+   const src=$('.screen'),dst=doc.querySelector('#here .screen');
+   if(dst&&dst.dataset.focus!==src.dataset.focus){
+    dst.dataset.focus=src.dataset.focus;
+    doc.querySelectorAll('#here .features button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(src.dataset.focus))))
+   }
   }else if(id==='agent'&&el('action').innerHTML!==$('#action').innerHTML){
    for(const key of ['action','held','empty'])el(key).replaceWith(doc.importNode($('#'+key),true))
   }
