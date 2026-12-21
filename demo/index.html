@@ -376,7 +376,7 @@ function showPresenter(){
  doc.title='RUA-101 · 演讲者视图';
  doc.documentElement.lang='zh-CN';
  const style=doc.createElement('style');
- style.textContent=document.querySelector('style').textContent.replace(/\bvideo\b/g,'canvas')+'\n'+`body{background:#0e1824;color:#f3f7fc;--accent:#6ee0c9;--line:#324454;--quiet:#afbed0;--warn:#ffcb74;--danger:#ff938c;--font:clamp(23px,2.25vw,34px)}
+ style.textContent=document.querySelector('style').textContent.replace(/\bvideo\b/g,'canvas').replace(/\bimg\b/g,'canvas.mirror')+'\n'+`body{background:#0e1824;color:#f3f7fc;--accent:#6ee0c9;--line:#324454;--quiet:#afbed0;--warn:#ffcb74;--danger:#ff938c;--font:clamp(23px,2.25vw,34px)}
 .desk{height:100dvh;min-height:470px;display:grid;grid-template-rows:auto 4px minmax(0,1fr) auto}
 .timehead,.buttons,.clock,.transport,.viewhead,.fonts{display:flex;align-items:center}
 .timehead,.transport{gap:clamp(15px,3vw,58px);padding:16px 2.3vw;background:#152231}
@@ -405,7 +405,7 @@ function showPresenter(){
 .viewhead b{font-size:17px;color:#d1dcea;letter-spacing:.02em}
 .preview{background:#192736;position:relative;aspect-ratio:1440/682;overflow:hidden;border-radius:6px;box-shadow:0 1px 10px #0003;pointer-events:none}
 .preview section{width:1440px;height:682px;background:var(--bg);transform-origin:0 0;color:var(--ink);position:absolute;inset:0;overflow:hidden}
-.preview canvas{border-radius:6px;object-fit:contain;background:#132520 center/contain no-repeat}
+.preview canvas:not(.mirror){border-radius:6px;object-fit:contain;background:#132520 center/contain no-repeat}
 #soon{opacity:.88}
 #here+.viewhead{margin-top:5px}
 #here+.viewhead b{color:var(--quiet)}
@@ -481,8 +481,20 @@ function showPresenter(){
    if(node.poster)c.style.backgroundImage='url("'+node.poster+'")';
    videos.push({v:node,c});return c
   }
+  if(node.localName==='img'){
+   const c=doc.createElement('canvas');
+   c.className='mirror';c.setAttribute('aria-label',node.alt);
+   const draw=()=>{
+    if(!node.naturalWidth)return;
+    c.width=Math.min(1280,node.naturalWidth);
+    c.height=Math.round(c.width*node.naturalHeight/node.naturalWidth);
+    c.getContext('2d').drawImage(node,0,0,c.width,c.height);
+    c.dataset.ready='true'
+   };
+   if(node.naturalWidth)draw();else node.addEventListener('load',draw,{once:true});
+   return c
+  }
   const copy=doc.importNode(node,false);
-  if(node.localName==='img')copy.src=node.src;
   for(const child of node.childNodes)if(child.localName!=='aside')copy.append(replica(child));
   if(node.localName==='input')copy.value=node.value;
   return copy
