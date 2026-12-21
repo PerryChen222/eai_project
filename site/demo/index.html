@@ -54,6 +54,13 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 .screen[data-focus="1"] i{top:53.7%;height:30.4%}.screen[data-focus="2"] i{top:84.3%;height:8%}
 .workinfo{flex:1}.workinfo h3{margin-bottom:22px}.features{display:grid;gap:9px}.features button{display:grid;gap:6px;text-align:left;border-left:4px solid transparent;padding:10px 12px 10px 19px;border-radius:0 5px 5px 0}
 .features b{font-size:24px}.features span{font-size:21px;color:#475569}.features button[aria-pressed=true]{background:#eaf7f4;border-color:var(--teal);color:var(--teal)}#workbench .meta{font-size:19px;margin-top:20px;border-top:1px solid var(--rule);padding-top:16px}
+
+#thanks{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#15433d,#0e2926 64%,#0b2321);align-items:center;justify-content:center;text-align:center;padding:0;gap:0;overflow:hidden}
+#thanks:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#baf6e920 1px,transparent 1px),linear-gradient(90deg,#baf6e920 1px,transparent 1px);background-size:52px 52px;background-position:center;mask-image:linear-gradient(90deg,#000,transparent 35%,transparent 65%,#000)}
+#thanks .signature{display:flex;gap:20px;align-items:center;font:600 27px var(--mono);letter-spacing:.13em;color:#99dacb}
+#thanks .signature:before,#thanks .signature:after{content:"";width:65px;height:1px;background:#89c9bc88}
+#thanks h2{font-size:108px;letter-spacing:.065em;color:#fff;line-height:1.35;padding:0 0 0 .065em;border:0;margin:26px 0 37px}
+#thanks p{color:#d2e2de;font-size:25px;letter-spacing:.05em}
 </style></head>
 <body><div id="deck"><header><nav aria-label="汇报章节">
 <button data-to="1">概览</button><button data-to="2">01 指令和示例跟随</button><button data-to="4">02 模仿学习</button><button data-to="9">03 Robot-Use Agent</button><button data-to="14">总结与展望</button></nav>
@@ -207,14 +214,19 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 <button aria-pressed="false"><b>03　执行反馈</b><span>查看关节位置、负载与电压</span></button>
 </div><p class="meta">界面截图 · 已通过离线测试<br>SkyDive 真机对照待完成</p></div></div>
 <aside hidden data-cue="空格切换截图高亮区域。这里是工作台截图，前面 21 局使用命令行。">同一套工具也能在这个窗口里用。上面看两路画面，下面测距、移动、查反馈。界面已通过离线测试，真机对照还没做。</aside></section>
-<section id="conclusion" hidden data-sec="27" data-ref="outlook">
+<section id="conclusion" hidden data-sec="24" data-ref="outlook">
 <h2><span>04</span>总结与展望</h2>
 <div class="panel col findings">
 <div class="finding"><b>模仿学习</b><div><h3>ACT 在熟悉的位置抓得快，蓝块挪开后却抓偏了。</h3><p>原位 9/9，启动到松爪中位用时 11.53 秒。偏移 3 厘米后 0/3。</p></div></div>
 <div class="finding"><b>工具与泛化</b><div><h3>有了定位和纠偏工具，DeepSeek 在三个起点都成功过。</h3><p>基础工具组 0/9，完整工具组 4/9。</p></div></div>
 <div class="finding"><b>重试成本</b><div><h3>首次抓空后仍能完成任务，但重试更耗时。</h3><p>首抓成功用时 232 秒，其余三次成功用时 521 至 803 秒。</p></div></div>
 <div class="nextstudy"><b>下一步</b><p>让模型先定位，再交给 ACT 抓取。用同一组偏移位置，检验能否既抓得准，又抓得快。</p></div></div>
-<aside hidden data-cue="回扣开场的 3 厘米。联合调度仍待验证。后续还可以拆分测试单项工具的贡献。">回到开场那三厘米。ACT 在熟悉的位置抓得快，但换个位置容易抓空。DeepSeek 借助工具可以重新定位，也能重试，代价是慢。我们接下来想让模型先找准位置，再交给 ACT 抓取。还是用这三个偏移位置，看看能不能既抓得准，又抓得快。谢谢大家。</aside></section>
+<aside hidden data-cue="回扣开场的 3 厘米。联合调度仍待验证。后续还可以拆分测试单项工具的贡献。">回到开场那三厘米。ACT 在熟悉的位置抓得快，但换个位置容易抓空。DeepSeek 借助工具可以重新定位，也能重试，代价是慢。我们接下来想让模型先找准位置，再交给 ACT 抓取。还是用这三个偏移位置，看看能不能既抓得准，又抓得快。</aside></section>
+<section id="thanks" hidden data-sec="3" data-ref="overview">
+<div class="signature">RUA-101</div>
+<h2>谢谢大家</h2>
+<p>第 27 组　　苏祎成　 陈琪沛　 灵露</p>
+<aside hidden data-cue="致谢后按 T 暂停计时，保留本页进入答疑。">谢谢大家！</aside></section>
 </main>
 <footer><div class="flex"><b>RUA-101</b></div><div class="flex"><button id="prev">上一页</button><span id="count"></span><button id="next">下一页</button></div></footer>
 <div id="bar"></div><div id="notes" hidden><button id="dismiss">关闭</button><b></b><p></p><small></small><a target="_blank" rel="noopener"></a></div>
