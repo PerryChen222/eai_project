@@ -48,7 +48,7 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 </style></head>
 <body><div id="deck"><header><nav aria-label="汇报章节">
 <button data-to="1">概览</button><button data-to="2">01 指令和示例跟随</button><button data-to="4">02 模仿学习</button><button data-to="9">03 Robot-Use Agent</button><button data-to="14">总结与展望</button></nav>
-<div class="tools"><a href="https://eai-course-2026.github.io/eai_project/story/index.html" target="_blank" rel="noopener">技术报告 ↗</a><button id="noteBtn" title="N">讲稿</button><button id="full" title="F">全屏</button></div></header>
+<div class="tools"><a href="https://eai-course-2026.github.io/eai_project/story/index.html" target="_blank" rel="noopener">技术报告 ↗</a><button id="present" title="P">演讲者模式</button><button id="noteBtn" title="N">讲稿</button><button id="full" title="F">全屏</button></div></header>
 <main>
 <section id="cover" data-sec="16" data-ref="policy-eval">
 <div class="hero"><div class="heroText"><div class="mono">复旦大学　具身智能引论</div>
@@ -274,7 +274,7 @@ function changeBranch(held){
  $('#action').innerHTML=held?'<h3 class="teal">移到盒口，再松爪</h3><p>确认蓝块随夹爪移动后，把它送到白盒上方。松爪、退开，再看蓝块是否留在盒内。</p>':'<h3 class="teal">退开，重新测量</h3><p>先张爪抬高，露出被挡住的蓝块。重新测量位置，再决定从哪里下探。</p>';
 }
 $('#empty').onclick=()=>changeBranch(false);$('#held').onclick=()=>changeBranch(true);
-function redraw(){const s=$('#smile');s.classList.remove('run');void s.offsetWidth;s.classList.add('run')}
+function redraw(){const s=$('#smile');s.classList.remove('run');void s.offsetWidth;s.classList.add('run');if(hasSpeaker()){let dup=speaker.document.getElementById('smile');if(dup){dup.classList.remove('run');void dup.offsetWidth;dup.classList.add('run')}}}
 $('#redraw').onclick=redraw;
 const movies=()=>[...slides[page].querySelectorAll('video')];
 function play(v){if(!v)return;if(v.error)v.load();$('#err').hidden=true;v.play().catch(e=>{if(!v.closest('section').hidden&&e.name!=='AbortError')$('#err').hidden=false})}
@@ -299,7 +299,7 @@ function perform(restart=false){
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function go(n){
  n=Math.max(1,Math.min(slides.length,n));
- if(n!==page+1){all('video').forEach(v=>{v.pause();if(v.readyState)v.currentTime=0});movie=0;cancelAnimationFrame(timer)}
+ if(n!==page+1){pageMark=talkTime();all('video').forEach(v=>{v.pause();if(v.readyState)v.currentTime=0});movie=0;cancelAnimationFrame(timer)}
  page=n-1;
  slides.forEach((s,i)=>s.hidden=i!==page);
  const s=slides[page];
@@ -314,13 +314,14 @@ function go(n){
  $('#notes a').href='https://eai-course-2026.github.io/eai_project/story/index.html#'+s.dataset.ref;$('#notes a').textContent='对应报告章节 ↗';
  $('#err').hidden=!movies().some(v=>v.error);
  if(s.id==='smile')redraw();
+ if(renderNotes)renderNotes();
  try{history.replaceState(null,'','#'+n)}catch{}
 }
 const parse=()=>go(parseInt(location.hash.slice(1),10)||1);
 window.onhashchange=parse;
 all('[data-to]').forEach(b=>b.onclick=()=>go(+b.dataset.to));
 $('#prev').onclick=()=>go(page);$('#next').onclick=()=>go(page+2);
-$('#noteBtn').onclick=()=>notes.hidden=!notes.hidden;$('#dismiss').onclick=()=>notes.hidden=true;
+$('#noteBtn').onclick=()=>{if(hasSpeaker())speaker.focus();else notes.hidden=!notes.hidden};$('#dismiss').onclick=()=>notes.hidden=true;
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('请使用浏览器的全屏命令。')}};
 document.onfullscreenchange=()=>{scale();$('#full').textContent=document.fullscreenElement?'退出全屏':'全屏'};
 document.addEventListener('keydown',e=>{
@@ -330,6 +331,7 @@ document.addEventListener('keydown',e=>{
  if(['arrowright','pagedown','arrowdown'].includes(k))go(page+2);
  else if(['arrowleft','pageup','arrowup'].includes(k))go(page);
  else if(k==='home')go(1);else if(k==='end')go(slides.length);
+ else if(k==='p')showPresenter();else if(k==='t'&&hasSpeaker()&&!e.repeat)toggleClock();
  else if(k==='n')$('#noteBtn').click();else if(k==='f')$('#full').click();
  else if(k==='escape')notes.hidden=true;
  else if(k===' ')perform();else if(k==='r'&&movies().length)perform(true);
@@ -337,5 +339,252 @@ document.addEventListener('keydown',e=>{
 },true);
 all('input').forEach(r=>r.addEventListener('pointerup',()=>r.blur()));
 let start;document.addEventListener('touchstart',e=>{start=e.target.closest('video,input,button')?null:e.touches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(start==null)return;let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>55)go(page+1-Math.sign(dx));start=null});
+let speaker=null, renderNotes=null, clockStart=null, clockBank=0, pageMark=0, textSize=0;
+const hasSpeaker=()=>!!speaker&&!speaker.closed;
+const talkTime=()=>clockBank+(clockStart===null?0:performance.now()-clockStart)/1000;
+const plan=slides.map(s=>Number(s.dataset.sec)), aim=plan.reduce((a,b)=>a+b,0);
+const pad=n=>String(n).padStart(2,'0');
+const actions={geometry:'对比夹爪偏移',pair:'演示双臂跟随',agent:'切换抓取结果',smile:'重放轨迹'};
+function toggleClock(){
+ if(clockStart===null)clockStart=performance.now();
+ else{clockBank=talkTime();clockStart=null}
+}
+function showPresenter(){
+ if(hasSpeaker()){speaker.focus();return}
+ notes.hidden=true;
+ const w=window.open('','_blank','popup=yes,width=1240,height=820,resizable=yes,scrollbars=yes');
+ if(!w||w.closed){alert('请允许此页面打开弹出窗口，再点“演讲者模式”。');return}
+ speaker=w;
+ const doc=w.document;
+ doc.title='RUA-101 · 演讲者视图';
+ doc.documentElement.lang='zh-CN';
+ const style=doc.createElement('style');
+ style.textContent=document.querySelector('style').textContent.replace(/\bvideo\b/g,'canvas')+'\n'+`body{background:#0e1824;color:#f3f7fc;--accent:#6ee0c9;--line:#324454;--quiet:#afbed0;--warn:#ffcb74;--danger:#ff938c;--font:clamp(23px,2.25vw,34px)}
+.desk{height:100dvh;min-height:470px;display:grid;grid-template-rows:auto 4px minmax(0,1fr) auto}
+.timehead,.buttons,.clock,.transport,.viewhead,.fonts{display:flex;align-items:center}
+.timehead,.transport{gap:clamp(15px,3vw,58px);padding:16px 2.3vw;background:#152231}
+.timehead span,.clock span,.viewhead span,#private{font-size:15px;color:var(--quiet)}
+.timehead b{font:600 clamp(28px,3.3vw,46px) var(--mono);letter-spacing:-.04em}
+.metricbox>span{display:block;margin-bottom:4px}
+.metricbox{min-width:105px;white-space:nowrap}
+#budget,#feedback{color:var(--accent)}
+#perPage{font:500 19px var(--mono);color:var(--quiet);margin-left:6px}
+.timehead .buttons{margin-left:auto}
+.desk .buttons{gap:10px}
+.desk :is(.timehead,.fonts,.transport) button,.desk select{background:#26394a;color:#edf5fc;font:600 16px/1.25 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;border-radius:7px;padding:11px 16px;border:1px solid #3c5264;cursor:pointer;white-space:nowrap}
+.desk :is(.timehead,.fonts,.transport) button:hover,.desk select:hover{background:#324c61}
+.desk :is(.timehead,.fonts,.transport) button:disabled{opacity:.4;cursor:default}
+.desk :is(.timehead,.transport) button.primary{background:var(--accent);color:#073d38;border-color:transparent}
+.desk :is(.timehead,.transport) button.primary:hover{background:#8bf2db}
+.desk select{width:104px;padding-inline:10px}
+.clock{align-items:flex-end;flex-direction:column;gap:7px;border-left:1px solid var(--line);padding-left:2.4vw}
+.clock b{font-size:23px;letter-spacing:0}
+.timeline{background:#2b3f51;position:relative}
+.timeline i{display:block;height:100%;background:var(--accent);width:0}
+.timeline:after{position:absolute;left:91.6667%;top:-2px;width:2px;height:8px;background:#fff;content:""}
+.workspace{min-height:0;display:grid;grid-template-columns:min(42vw,calc((100dvh - 261px)*1.02)) minmax(0,1fr);gap:2.5vw;padding:18px 2.3vw 16px}
+.views{display:flex;flex-direction:column;gap:9px;min-width:0}
+.viewhead{justify-content:space-between;gap:5px;min-height:28px}
+.viewhead b{font-size:17px;color:#d1dcea;letter-spacing:.02em}
+.preview{background:#192736;position:relative;aspect-ratio:1440/682;overflow:hidden;border-radius:6px;box-shadow:0 1px 10px #0003;pointer-events:none}
+.preview section{width:1440px;height:682px;background:var(--bg);transform-origin:0 0;color:var(--ink);position:absolute;inset:0;overflow:hidden}
+.preview canvas{border-radius:6px;object-fit:contain;background:#132520 center/contain no-repeat}
+#soon{opacity:.88}
+#here+.viewhead{margin-top:5px}
+#here+.viewhead b{color:var(--quiet)}
+.finalmsg{display:grid;place-items:center;height:100%;color:var(--quiet);font-size:18px}
+.speaking{min-height:0;display:flex;flex-direction:column;gap:12px}
+.fonts{gap:6px}
+.desk .speaking .fonts button{padding:4px 12px;font-size:15px;background:transparent}
+#words{overflow-y:auto;min-height:0;flex:1;padding-right:.5vw;scrollbar-color:#526677 transparent}
+#transcript{font-size:var(--font);line-height:1.65;font-weight:500;text-wrap:pretty}
+.stagecue{margin-top:20px;background:#162f35;border-left:4px solid var(--accent);padding:15px 19px 16px;border-radius:0 7px 7px 0}
+.stagecue b{color:var(--accent);font-size:16px}
+#prompt{margin-top:5px;line-height:1.55;font-size:clamp(18px,1.7vw,25px);color:#e1f4f1}
+#reminder{color:var(--quiet);font-size:17px;line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
+.transport{border-top:1px solid var(--line);justify-content:space-between;gap:10px;padding-block:13px}
+#private{margin-left:auto}
+.desk .warning,.desk .warning span,#reminder.warning{color:var(--warn)}
+.desk .late,.desk .late span,#reminder.late{color:var(--danger)}
+@media(max-height:680px){.timehead,.transport{padding-block:8px}.timehead b{font-size:28px}.workspace{padding-block:10px;grid-template-columns:min(42vw,calc((100dvh - 217px)*1.02)) minmax(0,1fr)}.stagecue{margin-top:10px;padding:10px 14px}#transcript{line-height:1.48}.speaking{gap:7px}}
+@media(max-width:900px){.clock,#private{display:none}.timehead{gap:14px}.desk :is(.timehead,.fonts,.transport) button,.desk select{padding:8px 10px}.metricbox{min-width:90px}#perPage{font-size:15px}.viewhead span{font-size:13px}}
+@media(max-width:700px){.workspace{display:flex;flex-direction:column}.views{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}.preview{grid-row:2}.desk .buttons{gap:5px}.desk :is(.timehead,.fonts,.transport) button,.desk select{font-size:14px}.timehead{flex-wrap:wrap}.timehead b{font-size:23px}.timehead span{font-size:13px}.timehead .buttons{margin-left:0}.viewhead{flex-wrap:wrap}.transport{flex-wrap:wrap}.speaking{flex:1}.desk{min-height:650px}.desk select{width:80px}}
+@media(max-height:490px),(max-width:700px) and (max-height:680px){body{overflow:auto}}
+#budget.warning,#feedback.warning{color:var(--warn)}#budget.late,#feedback.late{color:var(--danger)}
+`;
+ doc.head.append(style);
+ doc.body.innerHTML=`<div class="desk">
+<div class="timehead">
+ <div class="metricbox"><span>已用时间</span><b id="elapsed">0:00</b></div>
+ <div class="metricbox" id="budget"><span id="leftlabel">距 5:30 目标</span><b id="lefttime">5:30</b></div>
+ <div class="metricbox" id="slideclock"><span id="sessionlabel">本页用时</span><b id="elapsedPage">0:00</b><small id="perPage"></small></div>
+ <div class="buttons"><button class="primary" id="start" title="T">开始计时</button><button id="zero" title="计时清零，保留当前页">重置</button></div>
+ <div class="clock"><span>本地时间</span><b id="wall"></b></div>
+</div>
+<div class="timeline"><i id="pace"></i></div>
+<div class="workspace">
+ <div class="views">
+  <div class="viewhead"><b id="shown"></b><span id="feedback"></span></div>
+  <div id="here" class="preview"></div>
+  <div class="viewhead"><b id="coming">下一页</b><span id="nextAt"></span></div>
+  <div id="soon" class="preview"></div>
+ </div>
+ <div class="speaking">
+  <div class="viewhead"><b>本页讲稿</b><div class="fonts"><button id="smaller" aria-label="缩小讲稿">A−</button><button id="bigger" aria-label="放大讲稿">A＋</button></div></div>
+  <div id="words">
+   <div id="transcript"></div>
+   <div class="stagecue"><b>演示提示</b><div id="prompt"></div></div>
+  </div>
+  <div id="reminder"></div>
+ </div>
+</div>
+<div class="transport">
+ <div class="buttons"><button id="back">← 上一页</button><select id="jump" aria-label="跳转到指定页"></select><button id="forward">下一页 →</button></div>
+ <div class="buttons"><button id="again">重播</button><button id="perform" class="primary"></button></div>
+ <span id="private">仅共享投影窗口</span>
+</div>
+</div>
+`;
+ const el=id=>doc.getElementById(id);
+ const put=(id,value)=>{if(el(id).textContent!==value)el(id).textContent=value};
+ const paint=(id,state)=>{el(id).classList.toggle('late',state===2);el(id).classList.toggle('warning',state===1)};
+ $('#noteBtn').hidden=true;$('#present').textContent='演讲者窗口 ↗';
+ let videos=[], shownPage=-1, lastUpdate=0, tickID;
+ function refreshSize(){
+  for(const id of ['here','soon']){
+   const box=el(id),s=box.querySelector('section');
+   if(s)s.style.transform='scale('+(box.clientWidth/1440)+')';
+  }
+ }
+ function replica(node){
+  if(node.nodeType!==1)return doc.importNode(node,false);
+  if(node.localName==='video'){
+   const c=doc.createElement('canvas');
+   c.width=480;c.height=Math.round(480*(node.videoHeight||270)/(node.videoWidth||480));
+   if(node.poster)c.style.backgroundImage='url("'+node.poster+'")';
+   videos.push({v:node,c});return c
+  }
+  const copy=doc.importNode(node,false);
+  if(node.localName==='img')copy.src=node.src;
+  for(const child of node.childNodes)if(child.localName!=='aside')copy.append(replica(child));
+  if(node.localName==='input')copy.value=node.value;
+  return copy
+ }
+ function preview(id,index){
+  const host=el(id);
+  if(index>=slides.length){host.innerHTML='<div class="finalmsg">演示结束 · 谢谢大家</div>';return}
+  const copy=replica(slides[index]);copy.hidden=false;copy.inert=true;host.replaceChildren(copy)
+ }
+ function refresh(){
+  if(!hasSpeaker()||speaker!==w)return;
+  const info=slides[page].querySelector('aside'),start=plan.slice(0,page).reduce((a,b)=>a+b,0);
+  videos=[];preview('here',page);preview('soon',page+1);refreshSize();
+  put('shown','投影中　'+pad(page+1)+' / '+slides.length);
+  put('coming',page+1<slides.length?'下一页　'+pad(page+2):'末页');
+  put('nextAt',page+1<slides.length?'计划 '+fmt(start+plan[page])+' 切换':'计划 '+fmt(aim)+' 结束');
+  put('perPage','/ '+fmt(plan[page]));
+  put('transcript',info.textContent);put('prompt',info.dataset.cue);
+  el('jump').value=page+1;
+  el('back').disabled=page===0;el('forward').disabled=page===slides.length-1;
+  el('again').hidden=!movies().length;
+  el('perform').hidden=!movies().length&&!actions[slides[page].id];
+  if(shownPage!==page)el('words').scrollTop=0;
+  shownPage=page;lastUpdate=0;tick()
+ }
+ function syncView(){
+  const id=slides[page].id;
+  if(id==='geometry'){
+   for(const key of ['jaws','jawLine','distance','offsetText']){
+    const src=$('#'+key),dst=el(key);
+    for(const a of src.attributes)if(dst.getAttribute(a.name)!==a.value)dst.setAttribute(a.name,a.value);
+    if(key==='offsetText')put(key,src.textContent)
+   }
+   el('offset').value=offset.value
+  }else if(id==='pair'){
+   el('elbow').value=elbow.value;
+   const nodes=doc.querySelectorAll('.forearm');
+   all('.forearm').forEach((n,i)=>{const v=n.getAttribute('transform');if(v!==nodes[i].getAttribute('transform'))nodes[i].setAttribute('transform',v)})
+  }else if(id==='agent'&&el('action').innerHTML!==$('#action').innerHTML){
+   for(const key of ['action','held','empty'])el(key).replaceWith(doc.importNode($('#'+key),true))
+  }
+  for(const item of videos){
+   const {c,v}=item;
+   if(v.readyState<2||!v.videoWidth||item.time===v.currentTime)continue;
+   const h=Math.round(c.width*v.videoHeight/v.videoWidth);
+   if(c.height!==h)c.height=h;
+   try{c.getContext('2d').drawImage(v,0,0,c.width,h);item.time=v.currentTime}catch{}
+  }
+ }
+ function tick(){
+  if(speaker!==w||w.closed)return;
+  const time=performance.now();if(lastUpdate&&time-lastUpdate<85)return;lastUpdate=time;
+  const total=Math.floor(talkTime()),spent=Math.max(0,Math.floor(talkTime()-pageMark)),remaining=plan[page]-spent;
+  const now=new Date();
+  put('wall',pad(now.getHours())+':'+pad(now.getMinutes()));
+  put('start',clockStart!==null?'暂停计时':clockBank?'继续计时':'开始计时');
+  put('elapsed',fmt(total));put('elapsedPage',fmt(spent));
+  put('leftlabel',total>=360?'超过 6:00':total>=aim?'距 6:00 上限':'距 '+fmt(aim)+' 目标');
+  put('lefttime',fmt(total>=360?total-360:total>=aim?360-total:aim-total));
+  const level=total>=360?2:total>=aim-30?1:0;
+  paint('budget',level);paint('slideclock',remaining<0?2:remaining<=5?1:0);
+  el('pace').style.width=Math.min(100,total/3.6)+'%';
+  el('pace').style.background=level===2?'var(--danger)':level===1?'var(--warn)':'var(--accent)';
+  let warn=0, tip='本页还剩 '+remaining+' 秒';
+  if(remaining<=0){tip=(page===slides.length-1?'建议结束':'建议翻页')+(remaining<0?' · 本页已超 '+(-remaining)+' 秒':'');warn=1}
+  else if(remaining<=5){tip+='，准备'+(page===slides.length-1?'收尾':'翻页');warn=1}
+  if(total>=360){tip='已到 6 分钟，请结束汇报';warn=2}
+  else if(total>=aim){tip='已到 '+fmt(aim)+' 目标时间，距 6 分钟还有 '+(360-total)+' 秒';warn=1}
+  else if(total>=aim-30){tip='距目标还有 '+(aim-total)+' 秒　·　'+tip;warn=1}
+  if(clockStart===null){
+   if(clockBank>0)tip='计时暂停　·　'+tip;
+   else{tip='准备好后开始计时　·　目标 5 分 30 秒，最长 6 分钟';warn=0}
+  }
+  put('reminder',tip);paint('reminder',warn);
+  const media=movies(),v=media[movie],act=actions[slides[page].id];
+  const status=media.length>1?'第 '+(movie+1)+' 段　':'';
+  put('feedback',v?(v.error?'加载失败':status+fmt(Math.floor(v.currentTime))+' / '+(Number.isFinite(v.duration)?fmt(Math.round(v.duration)):'加载中')):act?'可互动':'');
+  paint('feedback',v&&v.error?2:0);
+  put('perform',v?(v.paused?(v.ended?'重新播放':v.currentTime?'继续播放':media.length>1?'连播两段':'播放视频'):'暂停视频'):act||'');
+  syncView()
+ }
+ function changeFont(by){
+  const value=textSize||parseFloat(w.getComputedStyle(el('transcript')).fontSize);
+  textSize=Math.max(18,Math.min(46,value+by));
+  doc.body.style.setProperty('--font',textSize+'px')
+ }
+ if(textSize)changeFont(0);
+ slides.forEach((s,i)=>{
+  const opt=doc.createElement('option');opt.value=i+1;opt.textContent='第 '+pad(i+1)+' 页';el('jump').append(opt)
+ });
+ el('jump').onchange=()=>{go(+el('jump').value);el('jump').blur()};
+ el('start').onclick=()=>{toggleClock();lastUpdate=0;tick()};
+ el('zero').onclick=()=>{clockStart=null;clockBank=0;pageMark=0;lastUpdate=0;tick()};
+ el('smaller').onclick=()=>changeFont(-2);el('bigger').onclick=()=>changeFont(2);
+ el('back').onclick=()=>go(page);el('forward').onclick=()=>go(page+2);
+ el('perform').onclick=()=>perform();el('again').onclick=()=>perform(true);
+ doc.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+  const k=e.key.toLowerCase();
+  if(['arrowright','arrowdown','pagedown'].includes(k))go(page+2);
+  else if(['arrowleft','arrowup','pageup'].includes(k))go(page);
+  else if(k==='home')go(1);else if(k==='end')go(slides.length);
+  else if(k==='t'&&!e.repeat)el('start').click();
+  else if(k===' ')perform();else if(k==='r'&&movies().length)perform(true);
+  else return;e.preventDefault()
+ });
+ w.addEventListener('resize',refreshSize);
+ function endSession(){
+  clearInterval(tickID);
+  if(speaker!==w)return;
+  renderNotes=null;speaker=null;$('#noteBtn').hidden=false;$('#present').textContent='演讲者模式'
+ }
+ w.addEventListener('pagehide',endSession,{once:true});
+ renderNotes=refresh;refresh();
+ tickID=setInterval(()=>{if(w.closed||speaker!==w)endSession();else tick()},100);
+ w.focus()
+}
+$('#present').onclick=showPresenter;
+window.addEventListener('pagehide',()=>{if(hasSpeaker())speaker.close()});
+
 parse();
 </script></body></html>
