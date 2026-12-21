@@ -1,105 +1,287 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RUA-101 机械臂如何完成桌面任务？</title>
-<style>
-:root{color-scheme:light;--ink:#111827;--sub:#475569;--teal:#0f766e;--blue:#245fcd;--rust:#b24112;--rule:#dce1e8;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
-*{box-sizing:border-box}body{margin:0;background:#edf0f4;display:grid;place-items:center;height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}#deck{width:min(100vw,177.77778dvh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:#f6f7f9;position:relative}
-header,footer,nav,.row{display:flex;align-items:center}header,footer{padding:0 3.8cqw;justify-content:space-between}header{height:5cqw;background:white;border-bottom:1px solid var(--rule)}nav{gap:.5cqw}button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{background:transparent;border:0}button:focus-visible,a:focus-visible{outline:3px solid var(--blue)}nav button,.tools button,.tools a,footer button{font-size:1.28cqw;padding:.55cqw .96cqw;border-radius:.35cqw;color:#475569}nav button.on,button:hover,a:hover{background:#eff2f6;color:var(--ink)}nav button.on{font-weight:650}.tools button,.tools a{font-size:1.16cqw;display:inline-block;border:1px solid var(--rule);margin-left:.4cqw}
-main{height:47cqw}section{height:100%;padding:2cqw 4.25cqw 0;display:flex;flex-direction:column;gap:1.55cqw}section[hidden], [hidden]{display:none!important}h1,h2,h3,p,figure{margin:0}h2{display:flex;align-items:baseline;font-size:3.15cqw;line-height:1.22;letter-spacing:-.08cqw;padding-bottom:1.1cqw;border-bottom:1px solid #c5cdd8;font-weight:710}h2 small{font:500 1.52cqw var(--mono);color:#64748b;margin-right:1.15cqw;letter-spacing:0}.body{background:white;flex:1;min-height:0;border:1px solid var(--rule);border-radius:.65cqw;padding:1.7cqw;box-shadow:0 2px 5px #24324704;display:flex;gap:2.3cqw;align-items:center}
-p,td,th{font-size:1.73cqw;line-height:1.55;color:#374151}h3{font-size:2.03cqw;line-height:1.36;margin-bottom:.52cqw}strong,.teal{color:var(--teal)}.blue{color:var(--blue)}.rust{color:var(--rust)}.copy{flex:1;padding-right:.7cqw}.copy div+div{margin-top:1.8cqw;padding-top:1.6cqw;border-top:1px solid var(--rule)}.mono{font:500 1.2cqw var(--mono);letter-spacing:.05em}.meta{font-size:1.4cqw;color:var(--sub)}figure{width:57cqw;flex-shrink:0}video,img{display:block;width:100%;border-radius:.38cqw}video{background:#132420;object-fit:contain}video:focus{outline:2px solid #26847c}figcaption{font-size:1.34cqw;color:#475569;line-height:1.38;text-align:center;margin-top:.7cqw}.stack{flex-direction:column;gap:1.1cqw;justify-content:center}.wide{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:1cqw}.wide p{font-size:1.61cqw}.strip{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1.6cqw;padding:.4cqw .5cqw}.strip p{line-height:1.35}.strip b{font-size:2.25cqw;display:block;margin-bottom:.33cqw}.strip div{flex:1}.strip div+div{border-left:1px solid var(--rule);padding-left:2cqw}
-#cover{position:relative;padding:0;gap:0}.hero{background:linear-gradient(90deg,#0b1716 0%,#0b1716 29%,transparent 55%),#0b1716 url('../arm2-1440.webp') right center/66% auto no-repeat;height:35.7cqw;color:white;padding:5.3cqw 5cqw;position:relative}.hero .mono{color:#b2e0d4;font-size:1.38cqw;letter-spacing:.11em}.hero h1{font-size:7.2cqw;letter-spacing:-.34cqw;margin:1.6cqw 0 .5cqw;line-height:1.12}.hero h3{font-size:3.14cqw;font-weight:550;letter-spacing:-.08cqw}.hero p{color:#d3e4df;margin-top:3.8cqw;font-size:1.56cqw}.intro{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1cqw;margin:1.25cqw 4.2cqw 0}.intro button{background:white;text-align:left;border:1px solid var(--rule);border-radius:.5cqw;padding:1.14cqw 1.45cqw}.intro button:hover{border-color:var(--teal)}.intro b{display:block;font-size:1.85cqw;margin-bottom:.5cqw}.intro span{font-size:1.43cqw;color:var(--sub)}.intro i{font:1.4cqw var(--mono);margin-right:.85cqw}
-.pose{width:19cqw;margin:0 2.6cqw}.pose video{aspect-ratio:9/16}.big{font-size:2.55cqw;line-height:1.32;letter-spacing:-.05cqw}.poseText{width:56cqw}.poseText p{margin:.7cqw 0 1.6cqw}.measure{display:flex;gap:2.8cqw;border-top:1px solid var(--rule);padding-top:1.4cqw}.measure b{font-size:3.2cqw}.measure span{display:block;font-size:1.4cqw;color:#475569}.measure div{flex:1}
-.mosaic{display:flex;gap:1.2cqw;width:100%}.mosaic figure{width:calc((100% - 2.4cqw)/3)}.mosaic .crop{position:relative;overflow:hidden;width:100%;aspect-ratio:1.46;border-radius:.35cqw}.crop img{width:200%;position:absolute;right:0;top:var(--t);transform:translateY(-2.3%)}.mosaic figcaption{font-size:1.55cqw;color:var(--ink);font-weight:600}.fail .wide{align-items:center}.fail .wide p{font-size:1.55cqw}.score{font-size:2.32cqw;white-space:nowrap}.fail .meta{align-self:flex-start}
-table{border-collapse:collapse;width:100%;margin:1.4cqw 0}th,td{text-align:left;border-bottom:1px solid var(--rule);padding:.84cqw .78cqw;font-size:1.57cqw}th{font-weight:550;background:#f6f7f9;color:var(--sub);font-size:1.37cqw}td:last-child,th:last-child{text-align:right;white-space:nowrap}td:last-child{font-family:var(--mono);font-weight:700;font-size:1.87cqw}.pic{width:35cqw}.smile{width:40cqw;padding:1.6cqw;background:#f8fafc;border-radius:.42cqw;border:1px solid var(--rule)}svg{display:block;width:100%;height:auto}.smile figcaption{font-size:1.35cqw}.draw .trace{stroke-dasharray:1;stroke-dashoffset:1;animation:pen 2.6s linear 2.5s forwards}.draw .eye{animation:dot .3s 0s both}.draw .eye.e2{animation-delay:1.1s}.draw .lift{animation:lift 1s .2s linear both;stroke-dasharray:1;stroke-dashoffset:1}.draw .lift.l2{animation-delay:1.35s}@keyframes pen{to{stroke-dashoffset:0}}@keyframes lift{0%{stroke-dashoffset:1;opacity:1}80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@keyframes dot{from{opacity:0}to{opacity:1}}.drawbtn{font-size:1.32cqw;border:1px solid #bcc9d2;border-radius:.35cqw;padding:.5cqw .95cqw;margin:.8cqw auto 0;display:block;background:white}
-footer{height:4.25cqw;color:#64748b;font-size:1.14cqw}footer .row{gap:.7cqw}footer button{font-size:1.3cqw;padding:.38cqw .65cqw}footer button:disabled{opacity:.24;cursor:default}#progress{height:.22cqw;position:absolute;bottom:0;left:0;background:var(--teal);transition:width .25s}#notes{position:absolute;bottom:4cqw;right:4cqw;max-width:55cqw;background:#14232af7;color:white;padding:2.3cqw;border-radius:.65cqw;box-shadow:0 1cqw 3cqw #0003;z-index:4;font-size:1.72cqw;line-height:1.65}#notes b{display:block;color:#8be2d2;margin-bottom:.7cqw}#notes button{float:right;color:white}#notes p{color:white}#notes small{color:#cbd5e1;font-size:1.18cqw}#notes small:empty{display:none}
-@media print{body{display:block;background:white}#deck{overflow:visible}header,footer,#progress,#notes,.drawbtn{display:none!important}main{height:auto}section,section[hidden]{display:flex!important;height:55cqw;break-after:page}*{print-color-adjust:exact}@page{size:16in 9in;margin:0}}
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RUA-101 让大模型学会使用机械臂</title>
+<style>:root{--ink:#111827;--sub:#475569;--faint:#637083;--teal:#0f766e;--blue:#235ec5;--rust:#b54114;--rule:#dce1e8;--bg:#f6f7f9;--mono:'SFMono-Regular',Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#101921;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+#deck{position:absolute;left:50%;top:50%;width:1440px;height:810px;transform:translate(-50%,-50%) scale(var(--zoom,1));background:var(--bg);overflow:hidden}
+[hidden]{display:none!important}button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer;border:0;background:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue)}h1,h2,h3,p,figure{margin:0}header,footer,nav,.tools,.row,.legend,.flex,.pairline{display:flex;align-items:center}
+header,footer,.row,.pairline{justify-content:space-between}header,footer{padding:0 56px}header{height:70px;border-bottom:1px solid var(--rule);background:white}header button,.tools a,footer button,.minor{font-size:19px;padding:9px 15px;border-radius:5px;color:var(--sub)}nav{gap:9px}nav button.active,button:hover,a:hover{background:#edf1f5;color:var(--ink)}nav button.active{font-weight:650}.tools{gap:10px}.tools button,.tools a,.minor{border:1px solid var(--rule);font-size:17px;padding:7px 13px}
+footer{height:58px;font-size:17px;color:#586579}footer button{font-size:18px;padding:6px 12px}footer button:disabled{opacity:.28;cursor:default}footer .flex{gap:20px}footer b{letter-spacing:.05em;font-weight:650;color:#344155}.mono,#count{font-family:var(--mono)}#bar{position:absolute;bottom:0;left:0;height:4px;background:var(--teal);transition:width .2s}
+main,section{height:682px}section{display:flex;flex-direction:column;gap:21px;padding:28px 60px 0}
+h2{font-size:45px;line-height:1.25;font-weight:700;letter-spacing:-1.35px;border-bottom:1px solid #c5cdd8;padding-bottom:16px;white-space:nowrap}h2 span{font:500 23px var(--mono);color:var(--faint);margin-right:19px;letter-spacing:0}
+h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size:25px;line-height:1.58;color:#374151;text-wrap:pretty}strong,.teal{color:var(--teal)}.blue{color:var(--blue)}.rust{color:var(--rust)}.meta,figcaption{font-size:20px;line-height:1.5;color:var(--sub)}figcaption{text-align:center;margin-top:12px}.panel{background:white;border:1px solid var(--rule);border-radius:9px;flex:1;min-height:0;padding:29px 35px;display:flex;align-items:center;gap:44px}.panel.col{flex-direction:column;justify-content:space-between;gap:10px}.col>*{width:100%}.copy{flex:1}.copy div+div{padding-top:23px;border-top:1px solid var(--rule);margin-top:23px}video,img,svg{display:block;width:100%;border-radius:6px}video{background:#132520;object-fit:contain}video:focus-visible{outline:3px solid var(--teal)}
+#cover{padding:0;gap:0;background:#fff}.hero{display:flex;height:518px;overflow:hidden;background:#0e2623;color:white;position:relative}.hero .heroText{padding:66px 0 0 68px;z-index:1}.hero .mono{font-size:21px;letter-spacing:.09em;color:#bee7da}.hero h1{font-size:103px;font-weight:680;letter-spacing:-5px;margin:30px 0 9px;line-height:1.1}.hero h3{font-size:43px;letter-spacing:-1px;font-weight:550}.hero p{margin-top:73px;font-size:23px;color:#d2e2de}.hero .photo{width:745px;position:absolute;right:0;top:0;height:100%;overflow:hidden}.hero .photo img{position:absolute;width:200%;right:0;top:-116.5%;border-radius:0}.hero .photo:after{position:absolute;inset:0;content:'';background:linear-gradient(90deg,#0e2623 1%,transparent 36%),linear-gradient(0deg,#0007,transparent 28%)}.hero .photo span{position:absolute;bottom:32px;right:45px;color:#fff;font-size:20px;z-index:1}.intro{margin:23px 60px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.intro button{border:1px solid var(--rule);text-align:left;border-radius:7px;padding:19px 26px}.intro b{display:block;font-size:25px;margin-bottom:9px}.intro span{font-size:21px;color:var(--sub)}.intro i{font:500 20px var(--mono);margin-right:13px}
+#motion .panel{gap:26px;padding:20px 31px}#motion video{height:397px;width:auto;margin:auto}#motion figure{align-self:center}#motion .copy{padding-right:0}#motion h3{font-size:25px}#motion p{font-size:21px}#motion figcaption{font-size:21px}#motion .meta{font-size:18px}
+.graph{width:655px;flex-shrink:0;background:#f8fafc;border:1px solid #e0e6ec;padding:24px 20px 20px;border-radius:6px}input[type=range]{accent-color:var(--teal);cursor:pointer;flex:1}output{font:600 19px var(--mono);color:var(--teal)}.graph .flex{gap:18px;font-size:19px;margin:15px 10px 0}.metric{font-size:62px;font-weight:680;letter-spacing:-2px;line-height:1.15}.metric small{font-size:26px;letter-spacing:0}#pair .graph{width:749px}#pair .copy p{font-size:24px}.pairline{font-size:22px;margin:0 32px;font-weight:610}.mechanism{--face:#f8fafc;--side:#b1dbd7;--ink:#1b3c44}.mechanism:nth-of-type(2){--side:#c2d6fa;--ink:#193b66}.vidbox{padding:19px 27px;gap:9px}.vidbox .row{font-size:23px;color:#334155}.vidbox video{height:420px;width:auto;max-width:100%}.vidbox .row:last-child{font-size:21px}.wideNote{border-top:1px solid var(--rule);padding:15px 0 0;display:flex;gap:22px;align-items:center}.wideNote p{font-size:23px;line-height:1.5}.wideNote b{font-size:23px;white-space:nowrap}
+#shift .panel{padding:22px 30px}#shift .score{font-size:34px;font-weight:670}#shift .meta{font-size:19px}.triptych{display:flex;gap:20px}.triptych figure{flex:1}.crop{width:100%;aspect-ratio:1.56;position:relative;overflow:hidden;border-radius:6px}.crop img{position:absolute;width:200%;right:0;top:calc(-10% - var(--n)*117%)}.triptych figcaption{font-size:22px;font-weight:600;color:#27364b;margin-top:7px}
+#agent .panel{align-items:stretch;gap:40px;padding:34px 36px}.roles{width:590px;display:flex;flex-direction:column;justify-content:center}.role{display:flex;align-items:flex-start;gap:25px;padding:22px 0}.role+.role{border-top:1px solid var(--rule)}.role .mono{font-size:30px;font-weight:580;padding-top:2px}.role p{font-size:23px}.role h3{font-size:27px;margin-bottom:4px}.decision{flex:1;padding:29px 33px;border-radius:6px;background:#f6f9fb;border:1px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between}.decision .flex{gap:10px}.decision button{font-size:22px;border:1px solid var(--rule);background:white;border-radius:6px;padding:10px 18px}.decision button.chosen{color:var(--teal);border-color:#69ada3;background:#e5f5f0;font-weight:640}.decision #action{min-height:133px}.decision .meta{font-size:18px}.decision h3{font-size:28px}
+#trial figure{width:485px}#trial .panel{gap:34px}#trial .copy{min-width:0}table{border-collapse:collapse;width:100%;font-size:22px;color:#29364a;margin:20px 0}th,td{padding:18px 14px;text-align:left;border-bottom:1px solid var(--rule)}th{font-size:19px;font-weight:520;color:#475569;background:#f6f8fa}td:last-child,th:last-child{text-align:right}td:last-child{font:650 27px var(--mono);white-space:nowrap}tbody tr:last-child{background:#ecf8f5}#trial p{font-size:23px}#trial .meta{font-size:19px}
+#cost .panel{padding:25px 37px}.legend{gap:28px;font-size:20px;color:var(--sub)}.legend span:before{content:'';display:inline-block;width:20px;height:14px;margin-right:9px;border-radius:2px;background:var(--teal)}.legend span:nth-child(2):before{background:#bcd2fa}.legend span:nth-child(3):before{background:#edf1f6}.chart{display:grid;grid-template-columns:230px 1fr 100px;align-items:center;gap:17px 20px;font-size:22px}.track{background:#edf1f6;border-radius:4px;display:flex;height:47px;overflow:hidden}.track span{display:grid;place-items:center;background:var(--teal);color:white;font:600 22px var(--mono)}.track span+span{background:#bcd2fa;color:#1b407d}.time{text-align:right}.chart small{font-size:18px;color:var(--sub)}.chart small:last-of-type{text-align:right}
+#smile .graph{width:478px;padding:17px 20px}#smile .panel{gap:46px}#smile .copy h3{font-size:28px}#smile .copy p{font-size:24px}#smile .copy div+div{margin-top:17px;padding-top:17px}#smile .minor{display:block;margin:15px auto 0}.run .eye{animation:eye .35s both}.run .right{animation-delay:1.35s}.run .arc{stroke-dasharray:1;animation:arc 2.45s 2.85s linear both}.run .tip{animation:travel 5.3s linear forwards}@keyframes eye{from{opacity:0}to{opacity:1}}@keyframes arc{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes travel{0%,5%{transform:translate(145px,68px)}26%,31%{transform:translate(310px,68px)}54%{transform:translate(95px,155px)}65.5%{transform:translate(161.25px,205.625px)}77%{transform:translate(227.5px,222.5px)}88.5%{transform:translate(293.75px,205.625px)}99%{transform:translate(360px,155px);opacity:1}100%{opacity:0}}
+#notes{position:absolute;bottom:64px;right:50px;background:#112129f7;color:white;font-size:24px;line-height:1.65;padding:30px 36px;width:785px;border-radius:10px;box-shadow:0 14px 55px #0004;z-index:5}#notes b{display:block;color:#9ce1d2;margin-bottom:9px}#notes button{float:right;color:white}#notes button:hover{background:#475569}#notes p{color:white}#notes small,#notes a{color:#c5dbdf;font-size:18px;display:block;margin-top:12px}#notes a{text-decoration:underline}#notes a:hover{background:#203a43}#err{position:absolute;left:60px;bottom:62px;z-index:6;background:#fff1dc;color:#803216;font-size:20px;padding:10px 20px}
+@media print{@page{size:15in 8.4375in;margin:0}body{overflow:visible;background:white}#deck{position:static;transform:none;height:auto;overflow:visible}main{height:auto}section,section[hidden]{display:flex!important;height:800px;break-after:page}header,footer,#bar,#notes,#err,button.minor{display:none!important}*{print-color-adjust:exact}}
+#motion figure:first-child video{width:706px}#motion figure:nth-child(2) video{width:223px}#act video{width:1018px}#p02 video{width:1120px}
 </style></head>
-<body><div id="deck">
-<header><nav aria-label="章节"><button data-jump="0">概览</button><button data-jump="1">01 视觉与动作</button><button data-jump="3">02 模仿学习</button><button data-jump="5">03 模型与工具</button></nav>
-<div class="tools"><a href="https://eai-course-2026.github.io/eai_project/story/" rel="noopener" target="_blank">技术报告 ↗</a><button id="noteBtn" title="N">讲稿</button><button id="full" title="F">全屏</button></div></header>
+<body><div id="deck"><header><nav aria-label="汇报章节">
+<button data-to="1">概览</button><button data-to="2">01 视觉与动作</button><button data-to="4">02 模仿学习</button><button data-to="7">03 模型与工具</button></nav>
+<div class="tools"><a href="https://eai-course-2026.github.io/eai_project/story/index.html" target="_blank" rel="noopener">技术报告 ↗</a><button id="noteBtn" title="N">讲稿</button><button id="full" title="F">全屏</button></div></header>
 <main>
-<section id="cover" data-s="23">
-<div class="hero"><div class="mono">复旦大学　具身智能引论</div><h1>RUA-101</h1><h3>机械臂如何完成桌面任务？</h3><p>第 27 组　　苏祎成　 陈琪沛</p></div>
-<div class="intro"><button data-jump="1"><b><i class="teal">01</i>视觉与动作</b><span>目标移动时，机械臂怎么跟？</span></button><button data-jump="3"><b><i class="blue">02</i>模仿学习</b><span>积木挪开三厘米，还能抓到吗？</span></button><button data-jump="5"><b><i class="rust">03</i>模型与工具</b><span>换一套工具，结果会变吗？</span></button></div>
-<aside hidden>大家好，我们是第 27 组。我们想知道，两台低成本的 SO-101 机械臂，能把桌面任务做到什么程度？今天从最简单的跟随开始，再看机械臂自己抓积木，最后把下一步怎么做交给大模型。</aside></section>
-<section hidden data-s="38"><h2><small>01</small>标记移动后，机械臂怎样跟上？</h2>
-<div class="body"><figure><video muted playsinline controls preload="metadata" src="https://github.com/PerryChen222/eai_project/releases/download/demo-motion-v1/track.mp4" aria-label="纸上 ArUco 标记的视觉跟随"></video><figcaption>外部实拍，纸上的方形标记是跟随目标</figcaption></figure>
-<div class="copy"><div><h3>相机看到哪里？</h3><p>腕部相机测出标记中心和画面中心相差多少像素。</p></div><div><h3>机械臂怎么动？</h3><p>底座和腕部每次只调一点，再看下一帧。误差进入 <strong>18 像素</strong>范围后停住。</p></div></div></div>
-<aside hidden>先看纸上的黑色方块。我把纸推走，标记就偏离了腕部相机的画面中心。机械臂根据偏差调节底座和手腕，再拍一帧，看刚才的动作有没有缩小偏差。大家可以留意纸改变方向时腕部的反应。这里给中心留了十八个像素的容差，否则很小的图像抖动也可能让机械臂来回调整。</aside></section>
-<section hidden data-s="37"><h2><small>01</small>看到举手示例，机械臂如何抬起？</h2>
-<div class="body"><figure class="pose"><video muted playsinline controls preload="metadata" src="https://github.com/PerryChen222/eai_project/releases/download/demo-motion-v1/pose.mp4" aria-label="机械臂落下与抬起"></video></figure>
-<div class="poseText"><h3 class="big">模型选姿态，舵机执行动作</h3><p>Qwen3-VL 根据示例图选出事先示教的举手姿态。控制程序向五个运动关节和夹爪下发目标，再读回实际位置。</p>
-<p class="meta">左侧为原速动作，已剪去中间等待。</p>
-<div class="measure"><div><b class="teal">8</b><span>举手时的最大位置误差</span></div><div><b class="blue">3</b><span>复位时的最大位置误差</span></div></div><div class="meta" style="margin-top:1.1cqw">单位为编码器计数，取六个通道中的最大绝对误差。</div></div></div>
-<aside hidden>这段先看机械臂落下，再看它抬起来。我们事先在这台机械臂上示教过举手动作。模型看到任务书的示例图后，选出这个姿态，程序再把六个目标交给硬件。举手时误差最大的通道差了八个编码器计数。这个实验能检查终点有没有到位。可抓积木需要连续完成一串动作，该怎么教？</aside></section>
-<section hidden data-s="53"><h2><small>02</small>用一台机械臂，教另一台抓放</h2>
-<div class="body stack"><div class="wide"><p><strong>14 条</strong>同一位置的双臂示教</p><p>ACT 训练 <strong>10,000 步</strong></p><p>自主运行时只用执行臂</p></div>
-<video style="width:69cqw;aspect-ratio:1280/528" muted playsinline controls preload="metadata" src="https://eai-course-2026.github.io/eai_project/media/b-act-10k-demo-30fps.mp4" aria-label="ACT 自主抓取与释放"></video>
-<div class="wide"><p>顶视相机看搬运路径</p><p>腕部相机看夹爪与积木的距离</p></div></div>
-<aside hidden>我们把两台从臂配成一对。我们先解决了遥操对齐的问题。先把两臂摆到相近的姿态，各自记下起点。人带动 A 臂，B 臂按相对位移跟随，在桌面上抓放。训练时用 B 臂实际收到的指令作标签。我们录了十四条同位置的示教，训练 ACT。现在画面里已经没有人遥控了。看右侧，夹指合拢，蓝块随手腕抬起。再看左侧，机械臂移到白盒上方，松开夹爪。整个过程中，策略根据双路画面和关节状态分段预测动作。</aside></section>
-<section hidden data-s="49"><h2><small>02</small>积木挪开 3 厘米，三次抓取都夹偏了</h2>
-<div class="body stack fail"><div class="wide"><b class="score teal">原位 9 / 9</b><p>原位共启动 10 次，1 次未复位中止。</p><b class="score rust">偏移 0 / 3</b></div>
-<div class="mosaic"><figure><div class="crop" style="--t:0%"><img src="../ood-failure-sheet.jpg" alt="右移后夹爪在左侧合拢"></div><figcaption>右移后，夹爪在左侧合拢</figcaption></figure><figure><div class="crop" style="--t:-109.5%"><img src="../ood-failure-sheet.jpg" alt="左夹指撞上蓝块"></div><figcaption>左移后，夹指撞到蓝块</figcaption></figure><figure><div class="crop" style="--t:-219%"><img src="../ood-failure-sheet.jpg" alt="前移后夹爪在后侧合拢"></div><figcaption>前移后，夹爪落在后方</figcaption></figure></div>
-<p>三次抓取时，底座转角指令的跨度只有 <strong>0.07 个标定百分点</strong>。下一步要检验，增加不同位置的示教后，夹爪落点能否随积木移动。</p>
-<div class="meta">真机评测的腕部相机截图。每个方向各试一次，演示录像另计。</div></div>
-<aside hidden>刚才那段是演示。之后在原位启动了十次，有一次没把积木放回起点，中途停了，其余九次都入盒。接着只改一个条件，把积木向右、向左、向前各挪三厘米。请看中间这张，左指直接撞到了蓝块。三轮底座指令几乎没变，说明策略可能仍然依赖熟悉的路线。每个方向只试了一次，也不能仅凭一个关节就断言它没看图。下一步我们会补采不同位置，再用没教过的位置测试。</aside></section>
-<section hidden data-s="38"><h2><small>03</small>同一个 DeepSeek，换一套工具会怎样？</h2>
-<div class="body"><figure class="pic"><img src="../story/positions.png" alt="俯视图中三个测试起点与左上角白盒"><figcaption>三个起点相距约 5 厘米，白盒位置固定</figcaption></figure>
-<div class="copy"><h3>21 局真机抓放</h3><table><thead><tr><th>接口</th><th>可以做什么</th><th>入盒</th></tr></thead><tbody><tr><td>Bare</td><td>读图，读写关节</td><td>0/3</td></tr><tr><td>Minimal</td><td>相对移动，开合夹爪</td><td>0/9</td></tr><tr><td>RUA Full</td><td>增加测距、定位与纠偏</td><td class="teal">4/9</td></tr></tbody></table>
-<p>后两组每局最多用 50 条命令。完整工具组的 5 次失败都用完了命令额度。</p></div></div>
-<aside hidden>换一个思路，让模型每做一步都能看结果，再决定下一步。这里换了工位和评测规则，不能和上一页直接比成功率。我们保持 DeepSeek 的版本不变，主要看后两组。只给相对移动和夹爪控制时，九次都没有入盒。加上空间测量、绝对定位和低位纠偏后，九次里成功了四次。其余五次用完了五十条命令。这个对照看的是整套工具的效果。</aside></section>
-<section hidden data-s="40"><h2><small>03</small>首次抓取就入盒的这一局用了 23 条命令</h2>
-<div class="body stack"><div class="wide"><p>DeepSeek 使用完整工具</p><p>起点 P02</p></div>
-<video preload="metadata" style="width:76cqw;aspect-ratio:8/3" src="https://eai-course-2026.github.io/eai_project/media/P02-combined.mp4" muted playsinline controls aria-label="DeepSeek 在 P02 首抓成功的项目录像"></video>
-<div class="wide"><p>顶视看白盒和蓝块的位置</p><p>加速回放，实际用时约 232 秒</p></div></div>
-<aside hidden>看左边，蓝块在桌面中间，盒子在左上角。到达蓝块附近后看右边，手腕靠得很近，夹爪也会遮住视野。这是完整工具组唯一一次第一抓就成功的记录。模型发了二十三条命令，实际耗时将近四分钟，视频做了加速。等机械臂退开，我们才检查蓝块是否完全留在盒内、能看清并且稳定三秒。</aside></section>
-<section hidden data-s="42"><h2><small>03</small>画一张笑脸，什么时候该抬笔？</h2>
-<div class="body"><figure class="smile"><svg viewBox="0 0 460 265" role="img" aria-label="笑脸规划示意。虚线表示提笔移动，实线表示笔尖接触纸面"><g fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"><path d="M150 67H310L102 148"/></g><g stroke="#0f766e" fill="none" stroke-width="3"><path class="lift" pathLength="1" d="M150 67H310" stroke-dasharray="1" opacity=".35"/><path class="lift l2" pathLength="1" d="M310 67L102 148" opacity=".35"/></g><g fill="#2563eb"><circle class="eye" cx="150" cy="67" r="11"/><circle class="eye e2" cx="310" cy="67" r="11"/></g><path class="trace" pathLength="1" d="M102 148Q230 295 358 148" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round"/></svg><figcaption>轨迹示意，蓝色为落笔，虚线为提笔移动</figcaption><button class="drawbtn" id="redraw">重放轨迹</button></figure>
-<div class="copy"><div><h3>同一条画笑脸指令</h3><p>这次试画中，<strong>Astra 画出了笑脸</strong>。<br>DeepSeek 没能完成这次任务。</p></div><div><h3>画到纸上，还要知道笔尖在哪</h3><p>两个点和一段弧线之间要提笔。落笔前要确认笔尖位置、纸面高度和机械臂能否到达。</p></div><div><p class="meta">单次试画仅说明这次任务的结果。左图为手工规划示意。</p></div></div></div>
-<aside hidden>最后，给机械臂一支笔。一个笑脸看起来只有两点和一条弧线，难的是从左眼移到右眼时，笔尖要离开纸面。这里用轨迹示意解释，蓝色才是应该留在纸上的部分。这次试画，Astra 画出来了，DeepSeek 没完成。我们还需要对照轨迹和笔尖高度才能定位原因。回到开头，跟随要看偏差，抓放要看夹指，画画要看笔尖。我们最大的收获，是学会检查每次动作有没有真的改变眼前的场景。谢谢大家。</aside></section>
+<section id="cover" data-sec="20" data-ref="policy-eval">
+<div class="hero"><div class="heroText"><div class="mono">复旦大学　具身智能引论</div>
+<h1>RUA-101</h1><h3>让大模型学会使用机械臂</h3><p>第 27 组　　苏祎成　 陈琪沛</p></div>
+<div class="photo"><img src="../ood-failure-sheet.jpg" alt="腕部实拍，左侧夹指撞到蓝色积木"><span>积木左移 3 厘米后，夹指撞到了蓝块。</span></div></div>
+<div class="intro">
+<button data-to="2"><b><i class="teal">01</i>视觉与动作</b><span>机械臂能跟着我们动吗？</span></button>
+<button data-to="4"><b><i class="blue">02</i>模仿学习</b><span>人放手以后，它能自己抓吗？</span></button>
+<button data-to="7"><b><i class="rust">03</i>模型与工具</b><span>抓空以后，谁来决定下一步？</span></button></div>
+<aside hidden data-cue="指向右图里压在蓝块上的夹指。">大家好，我们是第 27 组。先看右边这张照片。我们把同一块积木往左挪了三厘米，原本能顺利抓起它的机械臂，夹指直接撞上了积木。我们想知道，机械臂能不能发现自己抓偏了，再想办法把它抓起来？</aside></section>
+
+<section id="motion" hidden data-sec="34" data-ref="guide">
+<h2><span>01</span>机械臂能追着标记移动，也能照着示例举手</h2>
+<div class="panel">
+<figure><video muted playsinline controls preload="auto" poster="data:image/jpeg;base64,/9j//gAPTGF2YzYzLjEuMTAwAP/bAEMACAwMDgwOEBAQEBAQExITFBQUExMTExQUFBUVFRkZGRUVFRQUFRUYGBkZGxwbGhoZGhwcHh4eJCQiIioqKzMzPv/EAJgAAAEFAQEBAAAAAAAAAAAAAAIBAwQGBQAHCAEAAwEBAQAAAAAAAAAAAAAAAAECAwQFEAACAQIDBAYIBAUFAAEFAQABAAIDEQQhEjFRQQVxE2GRgRQiUqHwMtGxQpLhYsFTFSNDgjOicgYWRCTC4rLxYxEBAQACAgIDAAICAwEBAAAAAAERAhIhMQNRQRNhcSIykYFCBKH/wAARCAEGAdADASIAAhEAAxEA/9oADAMBAAIRAxEAPwCJE2jbcu6hJGcSKlxsI2L3UExvcD6vmSZehbhCqkxzBYtr5kgPVCSOhhmVx0NyFnLVhVjG/pamWMSJRyFmug2LOpkZhZNSOITOJA3uTsKhLCmt5obin5uPa4V0rpg2/wCbG4pjFx7XCBXQmDbgxcf1Loxce1wkwrAboxce1Lzke1wwrcAXJA7UwFhjiRK9hI225NSx+LjUqkm5jAWiN8lKvMsPTpf0qtWOIjM2MANBgRYxlc536C12rio1CSYm528ATv7LvTrpxxXNtvnMejUa0ObwpwIhVp6Yxq0CRGdCQFutpHbbj9Wt805dieVypVaWrTAWFaGR+ImOsD4ZZ2PA2alRxFShMVKczCQ2EPq/LOfUscOoxIjCchbP/TqdmeQJ3F9CWbRy2YTuWc583Dqq2dTqjPUBkQBmJD7ZA+B4MTzcD9xZMuXUOXDE1qVwJ0zHSc9N7ZRPq9jUrvJ/9H/mNvRJ/lVoGKp+sujF0/WaqJK6ngduFq85T9ZXzdP1mp6ldSf9jCyzxcAL6w4Vbmmg5G7AqSycOqW4ViRjsX5uNiMxsLXDCTpWuvxpEusuGV1yk8mvDEE6tPo7X0YV4j+4C0KhSFM3dLU57XNaTXCwVqeHrESkRqH3DIsyFWMI26y/SWp6ntTGb8nxnwuHXx9YPdfH1g1DUrqX38jjPhbevj60e9Trh6walqUurNGItnWjeEDVG8NY1PXXm/I4xZet7Qj1vaGs3e1dqZvyXGLJ1nQtmo17UjqO9eaOMWHW23lP+nKVsyfY+Y6i+jUNeHw1PQQJZfFsPY1Ms9pFsXzCIhnndr9LmEDaNT+nLcdngdjqSrxnxDpmMLLGNicFRq3sNB3hqGJ5XVF9MxIN9lMb3LqziBmQsPK6lGrh5XIXhVjMZO1zDFUQCPiLRNVzxHaqtIm46VqVt5a0Ync6dWezWbgbOlhSlqzbidvKLLbkiZdiURqltspKzSDWpLUGO9ZDeq4SOueqcwAATmwOsqYypopg+kcgyjhKplGMRq1ZZNupUMNyWhKtUPpe0n1YuHG69WYb3aMv+VYfC0esxlbSDw/beWEP5GfvkOnV8mq8w5hVx9XXM2iPhhwiPnvLkLwjL0Ty/JZ7MTbx+YXo4HlZ+HGD8UXzZtnKOWSx1QSkLUonM+t2D914LNWSryTXDVQqdZxseI7CGp1KUqZMZCxG0F9vpU40oAAAADY+d8/p2rxqWylH2hixeu3akkKgXVO11ZzOEjCMMpSiJGVs82WzOtZfAXxjqn3iFQfqiPqyY18LP46Rh2wl+xTAQbKuj1FKr/o1Rf1Z5Hv2OfUjOkbTjYqwDNSqKcTKRsA4gFTGyvMmFO+QHH33vT1YyuKcQTGJ2DO598nVxOGr4cGE4mMrDZnaO4cL73fWSMdts9RpSOChhjSw0aYqR9GoCD1p0nM3kMwdtgb9jS8VUHw+JXateVQgmIjOIzkLjURsMhs1DfxceWZu9Fc473SzisMuhTlVlpHj2M+B5XHCc1xFXDyw1U6xYaZn4gAfhJ4jcuXYVOkKYsGRZ5/Ztyrs014w9qU1IWVcWgtT2pbeQGZlzZ5l0pMUhqFTEQzY3W4hlBBgtyHtRTeZMOoq6y9dTUgHrKeorV3rrBy6moo3VuFAepLUt3D2SAepTUhkt5LI9qUusqLDQw8esrQjvkH0LFEehDcGm8np68Tf1Rds9eWqciM+At9C3HPuAkmPCY3HaP3Yc6pjsMofRGUrbfzc+pUkBt783TjKzzYStjKgGVXvcaWJqz2zujXqcLA+CwFcVZ/pErBikXX6srm25LD0jWqCKq0jDr3EhdaMhwFo3vb83crUbSMJCxHvdyZ0SOhuVXs9V/2ncO42eCn1ZwsKtP0f6kahEgJfpkMyD2uKV+UCGPZtyOXgBZjrgUb2KjWjVjqiVyvShigBWvPTsuTl0ZudgsN5amImWo8Tw8HYgNRfWxL5kYsCfJ6MvhlOHdIfP2udPk1YfBOEum8T+4bDjcXTwpA1Z22cXGjzcXzcb6tL9HzqNheUV6teMKg6uO0yuLW7M9r6ZCqcJanQpw6qA3gHLac7D2tVw2K87LTEejHOZ+kfH6O1WqCOmlGdIVKmyMxe8ONhcOc9OsvyLu2I8zFQEmEgN4BkO+Ooe1xeZmONoDqjEzjLIEgH2swgUKemlTvYfBACN+jYLrVKlEUwJ6z9xFYico32gnMWC76dKU3sea1xPDT0VYmEiL2O7fld0cXONSNCcZA3pgG2+Ln4mpQxeKnKV6dP4YaftA2HTbYdps5NKlUlUEYWvfIkiI6bkgPBtpM9OzlcS3DdpYWvW+CEj22ydSPKcXb4fa2LDYupDBVBI0OshD0TSnGV+kDilg8Ua9QEylorUhUhx0yHozj4HY53TafTSXlLfiZVryGIpn0oEdqxjMVTp4WUJkzqDKmd19t+Nn0nXKFKQJzzzIuAHyjmlWicfRpVPShR0msYgXlInVLZuFg66+rb7mGN9kvhY/8ArXLZD/6ieVwSL7bn9n04wja1genNwKeNo08P18JDqRHbEXAA7BuZWH5jSxUdVKcKgGRtfLpG11vp2/hjziBzDkmGxw+EUqnCpAAfiGwh8a5hyuvgKmmrHomPgl0Hgewv0Ea2RyaHzyrHydXVpJlawPTtHaGMba+YqWbPHY05SlpAuW04eiKMLcTtL3JqUK+IMZ/DpN7bjle/C227pVsJPl1SFQ1BisLM6RUFvRJ4Ht9hXvrbOlabSXs0m2SGHoEAiIIOwrvlqPqB4fDsVez1m0+Wo+oFPLUfUZyar2UIDafLUfUCPlKA+xYVErVg2yWDpH7WN5GnuPevJK8AvANgGCpbvavjB0fV9qZCtvWDZvJ0N3tU8nQ3HvVk1YyUybN5OjuPej5OjuPemQrbzYvJ0dx71PJ0e3vTIV1V3/KUu3ve8pS7e9AwFXd8pS7e9TytP9S8hhqWdzytP9T3lYfqVkmFZGzveWh2uPiZ06R0xJlL2BqJq48mp6KVSpvyHgvm8LkZFl4WHU4WnHiQCfFSpYjN2jn28smdW/xRHSPfNzasoHiRk6FSNthcueQOQbQxahBlt2dj2qwUmc2DWqaYoqAOZbFyqBBlUte2QatTrUz8Vx0ZvofK9Bw4txuwu+DmJwdLFxuBw4ZSB7PkXznFR6qpKGrVpNrvo2Jn1FOpVErGOy3Evlk5GRJPFuHN7NL3/BiT1Gj189OwDMlCRdjBx0UzLjLPw4NsIY8hEfee4OfUhGBIBvZ3qlQRgZXv82tTlfJzbYj1eFenLZIMyErG4L47GvUjskXQp8wrQ+59WeyOTC843l/mZmcZ6SdokLjvGYa1X5biKMTIiMojaYyH0NiuU+dTHxZoY3mnmKYhHIHa1yicLxyyjToUIQEomUvSnmL6jwz3DJ16cavWznOcZQ+waLGP+V83xqGNrQ+50afOK9LfnuLnyhYenTj11aOukTCHpRqCpb0t2kEE/Ric1xPUYUxB9Or6I/4/cf28Wtw58cgTfpAcPm/MJVcRG1rCnHLpz9qttv8AE5EVJzo4qPGK8MRTO8eDxtUzQJZWC/GvOOGqRpzlE4erqgQSCIVMj4ah/uYoqw0yMZAkDZ05MGlVlSqagBK94yidkonbE++RzTtprtxv/wCNmPNcXEenVnOHGJzEjwB6Ttd/klPCTo1Z4mpSNXESzjMgSEb8L2sSc8uxq1KiMViepFxRgbysb+AlYAk7AbO9i4yo07wq1JbAIyjCWXTpvk9E5XtFmv8AMaeMOGwuAr08HLTKdtXpHUY39IC53bhsajy7GnCV6dSUp0o/dKEb6ojfE2Bz4rEsbiTlI36Q59Qx1ZAdgzt3FW1+04exYjn2AhG3WmRkNkI3IuPCz5jjsZ19SqRKUoyJ039W+XRlwY8acYgVZxjpIvGGee0Z9l3OIZ2t2EmC06lSlITpzlCQ2GJIPsZRxeIqXE6spCVrgnI22ZbMuDEjCRyESegF4xMTmCOlyU9o5DWjXwMaUxc0iRc8RLMWPss69XCHbTPgdr4zg8dicEb0p23xOcZdI9y+nYD/ALDhawiMQepnxuCaZ6JZkeLrx031xZ2jltrcz/g8YSibG4Us2wHDYyI0Tp1P+Eok+w3YFXAkH+mb9hyeHf0bTx26tfbL56YdkDE72XOE6eUokLV3msx5dGcolqnDNMRnxAZF1LqBnShafAhk3CoMUCH/AFBtsV/av+iXtIQI5KDJ0hTSECOiyTAI6Ahoyq8YBTShGVu5DJ0qaUBoHsRK9pU0oGViq3U0pS47B0lqeGgatemNuqY29Lv80BEI9LX6FTqqsJ+rIF6dPDDfy9Xrz0mMQbWHh4sKVb1svp3rMpip6e0HMEbR0jcxyd1rdhuO5rLOwlSV9ji1pK4itonYRPaRk488RqysWiBOTiV56jZn1JZFxpHNoCgLls+DxcsOcs4nbHZ3drXKWWbM2Zhmu31ay63P2sHM8dGrRhCByvc7+g/k1ErlSVzZYJs1HN7MS8Z9A0mpOMBxLvVZaIAR6B0OdhI5yqHhkP3ZOq8iSMhmlZxExEiBGPiely9pXaszIk8S9TjcgKXfhEBG9JYs9Z6nOlKsa5ZNLRI2nPR26dQ8bG/cCgKkt6hveugOruKmJVTsFowHdELCWIAM7jaVU0vB1KWHPWVICZ+0HMDttvbpT57StaVKNugWaCRaIu9kR2JKmzL06HOsIdsIi+30R8nI5pzLD1aXVYelT6yeRnoj6I7Dbad/ANIJ0hKItmdrV2KavQMGMHhaAhqEpnOct8uzPYNgYWJrxAyOTUhIjYUjIy2knpTkMduqVDI3YO0rkzwQgPSDla0iSDnbcy6AhKtaQuNOXT7FmdMwkeI9YbFqlLTWie1coeiYOOuMNA6qxtIaRK8QfhOrftyuGXjcPSxODqaqHVmkCYE5ygIyBIyNwJAmwzutUNQiDsdipIypzFznTl/+pejHTLPbyMEWtbeHg3XBcro4jDQnUMvSuRawtnt2OnHk2DG0Tl0y+Vng/Sa11TS156CYm4JB3jI+xsOH57zDDARjWM4jYKgE/afS9rZTyjBH7ZD/ADLnHkMOFaQ6Yj5tz3alfXUiH/aah/1sNSqdsSYn26nWp8y5diNlQ0JH7Zg2/FsazLkM7ejWiTuMSL+1gy5PjIi+mB7BLNd20384Oa7avRZUZQNj+S3paty+hzClOIkTGl90Zyvl2C5sW4ZPF7JJerlvrbfKPpV0r9w9k5LM6XtK9krcIDGkvWXyQ9cIDFnl7JTJCMqL1kbIDVnrLnipZYNo2XbI2UGPj6PXUTbbHMNFD6eYtTx+AIJq0umUR9Q7aXHTLaMvD42rhsviju3Op5yjW46T2Gxa3tWSHoxllmxu1Jk7KhP/ACAPtcyd/WHcwTfee9aIvxPevBFqTHA3YjI0hQxWQ6JBBZlSmaYBNiC5OcTcMqdeVSIBOxnDp09mIj3ubrMjfJImy7hoa6lzsjn8mnNe61ojqqWns9rCqy0wtvzPQzpW4uJWqaiWVzpHOZdfCU9Ur7nKgLtsw0NEAra4ite6paqir1Zc2CWeskqsB0qWXFCL8UBYiS7OMj/U222jsW7ngzoStCRlu9qjDcOpOhQhh415Gwl6IpxlecpAfELiwF9uWQ4tf1eiHXwlPrJidTMQAsDsA982dejqFCnI5mJuLeF97YByuZAInHxBe5lG1WE9muINxvGXybFgqsa1GJG0C0h2uO+22vhprJVbPKsQNmk9B+bFODxETY0p91/o+iheDl+tafnHntPl2Iq/2yBvlkPm7n8rp4fD1ZG06mg2Nso29X5tpCZjqBiRkRY+LN9lv8KmkijY6uMRgcPOwB1ESA4SiM2oD4vFsuNwlTCRMNtOU9cZbjaxB9jgGlOEomUSBLMEjaN4ejXwx28pkcRViLa5gdJZ1HE16lSEOtnmQNu82dvl3KKWMoxqE/cRLMiwG63FsUeQ0cNarEyJjpIv/wAg9XeGPWU6lTjRhGEb2iLBdezSGb49egRJR5k3JIqrBVFVCFEB57w9qufZ3oZVUbKEIRxS4QUWDmT2SyDZ66A6itX7Eb9hQHlCtX7ETIbkBxRbupce5QHUCjdS4QmNieXwrXlH0Jew9IatWoVaBtOJtv4d7fytysRY59LrrthF1y83yQbnVwFCpwMD+n5bHHqcrqD4JCXTkXabys7rWGiWdLB4iP2E9FixTTqx2wn+Et5RiopixyCGURP1T3F4DLPatKAc1yFaVIEC2a6QhpCyDLETkODFZVgjZDS8JT1SvubXEcGvYOQBMePBskcnn3dPr8PPHm5VsBhqtSVTrJQ1fbERtfs6VryGDjtnVPjEf/a9vCuTKqL0YXzOQ3u7UwuEAvE1MuGUr+Fg5NalM5xNx6trEeGYVillHNifRvbt4qShldbgJTNhlbayRGIBve/aR9ENGMh2hWUyQI+5ROfwjxXYxt0oBUoZi7aaVPRADK8jn0cfY12GRbJSkDAZdnbnk0GjiKfmcPGMYky1ZZfDbLfsNnQwGCOGp+kRqlmfku4UWpjZ4ukCd4eP27XOHRpOsjjHsXxBAdPsXPH2PK3Lps89btPcroG+SA3OMJjTKAkNxzDXecUddGnKIt1cvYWzaI75KSpU5AxkCQciN7UuLCsywuQyMqdalcjZK42hv8pA0j/xP0aBhBHB8xlTHo06kMrnZcbz2hvVMQNPTDZH0bDh2Pra3lq8/brZh9dDdJMVAdkZdyWmMTlBd1fpfJvmvRIM+B8U9Kmo7ntR3MgWlXT75/NDUdyWs7kDtPvY/NTRdLXL1faFNcvVQE0qaFSb7YlG/wCk96AWlTTfd7VdfYVNZ3FZO0FTSVdZ3FHUUImlHS9q7R3o3O8IbtHQp1aWoqa+hAZMZbiWORIfZJm6+jvCPWdHeECDqI+2T2v9MvfwZfWdCnWHs9/BAiauwqGfYWXr9/cKavfP5IELrOwoGf6SzTL3t+SGo+4PyQIev9JUEr8CzNR9wjq97IEfSiYL/egfFYRTBqmOoGlPWNkvq3DwYVal1sDAjbs7Dvam2KizMUOQ4rTNlExJhLIjIsQiz1uY2imosiDI3DZsPX62NztG0NZXKdQ05CQY2mV67caOWJMo3iT0cWLA1ZSvmB2udqsbxyZscRKW213o5Mmtq4XWJ1BH5MAzJz472LKSzTJ19QtYD/iACenf0rGc/i2bmKDndd6w7mMhKAA2JLETI8Hfo4LrxHTK0iOOz2ZteSZcRnd3MLLOzkShKmbSFizcNPTMdyzX3DG8Oh0h4uVhdzu4rHYDB0o/041KxA9AE5H9R4dG1w9uvLFaabccm7gC5yA997l1eZ0YZQvUluGzv+T1Ll2N5rLrKunDUuAta4/TD95N1wfKcJg84U9UvXn6UvDgPB55p8tbv8KD1nMsR/p0xRG87fbc+xcHKsbV/wBSvV/xjL9yH1ewCTWPhPJ5D/KSP/k1gfD5veSxtL/SxRl2Tv8AOQdarPEdZPRCBGo2J6ehY14sf26Z7/k5Zv8ADbCs404wmEq9MAwyE47D0kZfRufKuZRrUdE/ijx3udLEzAIqYY246bEfRqkyMNV6yiTov8JvePYf2L2erf6rD2a/b0uWnhmjlu+jX6GOpkRMpZHLou7nh7P/AMXn92vHf+2nruZ/R3Ld9FfD6Lfh79yvv75PO1H4fRTLd9Eff39FL398lh2W76PXG76Pe/vk97++SBIhRlUzhAytttb5r3lKv8I+z5uny/4Z9I+jsu+uk2mWO2+LhU/J1v4Xtj83vJVv4f8Auj822PN/nPlH6VU/JVv4f+6Kvkq38Md8G1PXT858lzqq+TxHqf7oveUxHq/7h820qJ+c+RzqreUxHqD8X5qeTxHqj8X5tpuin5wc6qhweI9UfiHzVGCxB4RH+X5toUT85/I/Sqz5Gv8Ao7y95Ctvh3lst0bp+cHOq55Cr60P9yv8vn68e4tguiSvhqOdV88vn68fwlH+Xy9eP4XfuinDUc6r5wEvXj+FHyEvXj3O+VslOGvwXOsHyE/XHcUTgJeuO4/N3UU4T4PnVMlTnHbEi3ZJjH3ybtMCQIOYLUK9M0pmOdto6HHbXDXXbKrY+hsqjol+xa/IXF28TiJAxIyIs1CcDTmYHg66X6Z7z7Zyi5IWKDqyAokioM7SENK+o7YSZEiuRAOZQkHs+DBpGkbkwFoSCerpbB4Nj5ZWjTnedrQuRf2e1q+o7mRG+27UJY+Z4iOIMDq1SjcXEbDSfE8XFgbFavdMLvZSYegYGRlGBGZNst5bXy/k8KUziMRapWkTK22NO54byN7WP+uxNWrnsp+l8va+pBw3qziqCrioat0FCcj0FQUYkZ9JWiR2e/gyOHH38Ufxd35vK7DOodnv4MOth6NYelEX3jIuj+LueyO/38F5ChywsaFQwqGQjIHTMbAeBI+od3l+KOeHq/HD4TvHTx3jsdetRhXpmEuPs7djRanWYaqL/HSIsd8eHvuLvnlMVnji9C1LmpClVjVpwmNkgD+Xgv5bvo41Zu711734KZ7vZ+Sgb1K6un2rmZ+3370s9x9/BA2eWyv1g/4n6u81/AH05D9P0LvPXp4c2/kaiijoyc88ogKoopdARRVRAVBS6l0DlHlEBECrdRAFFJEoYECkigAomggNlysZR6yncDOOfhxDrFaKr2cuFDLi42leOsDOO3o/JteKpdVPL4ZZj5OZIXy2vN/rXT5ilEagxXTrUzRqGPDaOhgTFi9PlzUw8qosk3mmGo4atahfRbib+kNubhO5jJieQzs4Ryb1uYe0xTfHoT2rYSsWkFy494XgO0eCwmI7irBpMdHEnu/MN45fR5LKN6tWcpepUvAeGm9/xPn4kdhF/qvRkN6ZD0PFUOTy/wBKNaB3w1Ed07/VrVKjCpiBSGsi+2w1W6L2YVGpOJHpG3ss7XKf6mOMtwkfoFB6vgaccLREKOHkBtJMoXkd5N3V11v4cB01PlFgRq2AXeucfKkm+IP8GP4z8krVz/dpjopn95MbrleuZM91dU7cRL/GEB+xYVWMxePXVpXB4xAFhf1V7rg506/pHjt49iYTbhmCRIGxTV2D38F0CwyeeV2S9Gr39/yU1FeUshmLy9//AOtd5rRJiKvEeiegtpss1aYq05wI2gtS4orA5RWMqUqfqG46D+bZfS9y0blkuqxeg8dUT07fqG/izW07RDeaXpbl3alZhRn0twSzXLK2QJ2Bkeu6YlszWMLlWh4/Rsz1aeGG/kryjzoxKoiigEoo8gddS6KKASLzyByN1CigKo8ogCSjd4ooHIJIoYUVUEBFspIFAgYml11MjiM49O7xagS3otUx1HRU1AejLPx4uW8+22l+laxcOshcbY/Rr5IIzbaYtZxOGnGR0xJicxbgrS/Q3jN1IakjTn6su4odXLce4uzHs1fIsMi5svTNgtx3ni1qKPY9YdC4HiA6oNWKQs8OlNRhMb53ViRLIjNVXRqYpj0mOwuty7GxwlUynEnULZcO2zkCRjkR4uthoR0ETjcG1r7eneGTeiUcdTrC9OYl9R0hnDEPl0sNKB10ZEEcL2PgXQw/MpA6K2R9bZ3hk3oXmFPMdrWuuJe60qNZDie1gdfeXSXFlVKxCZ1jpUVi2db2qdZ2uR1qnWvNh1NoVFwTcMVV8VVYNtaknKjVXxVVgKxOPVc0jbjUgfxN7aPOQq8zhb7TG/8AiLtyE3Tb6TElJZEly7BjTWrlNYSaJtUgf1BsjVIytKPSG0u+n2x3G9dbVdWRVFFEBUbvIoBXUUUuhFQu9dFAVrE+e4WnKUDGteJIPojaP8mzPmnMsPh4Y+fXSnThUjrBhG51bCLIaxjnmHkJSjTxEhH4iIAgdPpZO9TqxrQjUifRkAR4tUjgYiIowqxhRlH0qsZxjVnf7Zx2EZsvk1T+hOiTc0Kko+F8v3QlkeURugKVtK6CByLyBQyFBUlC6AjCr0+tgY8eHSzFsoaiyBGRWiHbx9LTIVBslt6fzcQl5rMV0y5hohCy6gVKef049dP9MWaacSbsOFWNIWBS8wDxepyJmkbls02P143q9cN7WUl6srghvWutG97rBvTJpYAS9FhdYFdYUE8GIXuuA4OXrV1qNq+ZI4LNWp1wziAeBYOpTWQgaFHE1IjTfYyvMVPWcWJJN17UVG0utmfuPelCZEgbuZc716IJKjWHrUxMufG7JF+xyapYmV+Mr8WIB2smIA2MqSNR3rNbFdTC/wBx+HpQq1I0o6pG24cT0OHThPGVLnKI2ns3BchWtTlsJGUq0uOQ8dpbSKluLnU4iIAGVmfGPHaq3IiXCV82WJWYo8GVGF9tz7AyZ+PpC67ayIB7E9J4/kgADfobWDkGs6T+QbDA+jHoDtoy3PPIKurIqLyKBySCiASKjyAjyiJQDc3EYOhijE1YCZjkMzx6CzrqITF/lOB/gR75fNmUMJQwxJpUxDVttfO3SWaosFQKl1EBFFVFGRbKqCAJW1woIAraRQQI9WmKsJR3j2tKlExJByIb013mFEAirbbkene57Rrpfpgk7rlA5DMpGSzt2uTZQNEVvSF556HMZ0vaV9JMjCPoV0FlBJMjCJoKukr7yFgzaSvpL1lbIZsat6YjvSC8EGChNVMKUWMWdCK1EM6AZq4djFlCHZ7HosyIc1mxFZrVo0BnmeAv9VnEYwUrxhnLfwH5rGHwU656ytexzsdsunsXJ8llGp0quNnqlcQ3/tFstOiKcREbAzI0xEAAABf0quwkR4ghlxB3+/ikI9K/GLChRB3+/gyo33oxiyYhZHI33r+aIFlqWJhHZn9EEiTn2uxTPoR6HCo1hUy2FkVcXGnHTHOTetwV1tbd3mkSxVXVcTIbVh6vW04y3us2yjbS6pjyKN2mI0UVEAkXlEBUVFEBUVVEBUUVEDnlHkDkSVStoCLaSKAKiq2UBCgqggIWPVgKkJRPEMhBAos4mJIPA2WC2LmFEn+oP8vm1y3a896dMuVHFOR4FkDDniQGxSwxWDh5N5RhlxpQG25ZIENmiPcyOoIXI0yEyMMitS0ZjYeDFLYsTG8fBrZK4KFVRJpAwqikhuXAgmEBxdCyF+KjTIOlAMCDP1xpi8jYObSJ8chc2FuhysRjJTPV0r55XG2XR2MGpXq4mXV0wbHh+5bFgsJGhmfSnxP7BMYHkzg+XabTq5y4R4Dp7WyiICOxcDlblWDgAXdIQC4AgGAF4BayjtK2amWWSHJlpBGpUFOOo+DEw9XXIjbbixMTU1ysNkV5Vx7EcRKW02G5jVK0Yjawqs9IYGHvVmZHYNim2JGzTnLarKujOQhFrtWqSdqeSqyUqdTF1BCGz7juDd+to4eIhe1g0zA4s0qOmEbE7ZcShOZNyTd1zNWNl289RfYVY1ReJuutX5SSTUPDLvbO7S5c20xcOUeUWgSiN1EJyKqiAqLyiByjzyAjyqKAhWykUEASikggcgXiUboAlbKZQQFRVRQG5REgQcwWk4ikaMzHu6G8FysZQFeGXxR2fJmzK9bhnmkFiVKzp2WpC7yZbso0QudQGdpCi8kwcdS0xv2NJ0vpGNjqpvn5ddSsR7PLqlnRAE3rKrIiSiSAQZMGEZiK3rlLIKNrHERp7MysQFXFS25b+AUoYXVnLubNSpiIAGQZvSp2dw1CNGNojPieJdmHvkxIBlgdocbWiSkPfNZATZNJCYLHupUlpgTdCR4yM5knZdYxdY0oEpUmJjaZqxsEnl1Y6OYHFDqZn7iV6+TDoUhSjZmWuq0axl1iZkRHF1KUBSgpGnEG63VnwCZNAxNbg59KmahzG1lQo9fVEeF8+h1owAJI2cG/DM4B1cehgVMQBlddrz0hrFeaTstriPWOXYjDRoREZxG+5AN3UOMw421qf4g+U8tw1PEA67+Bs7x5Vh/1d70Zw5LMrieY4Qf36f4lo8zwY/vw72m/yugPW70Dy6huPenKJ4rkea4If3orR5zgR/d9haccBR3HvW/I0dx705HxW887wQ+8n/Erf89wfrS/C1E4OjuPer5SluTlC4rQefYQev3If+gwu6p3Na8rS9VTy1L1U5Q+KyH/ALBhvVqHuY5/7FS4Up94cTy1L1Qr1FL1ArkODX/9FD+DL8SH/oo/wT+Jy+op+qFOqh6oTkODT/8AQj+CfxPf+gH8E97m9XH1R3PaRuHcnM+DS/n4/gS71P57f+xLvc63YFE5Dg0/5yT/APHn3pfzf/8Awn3uVdHUrkfGNU82lww8u8LJ5tW4Yf8A3OdqQMk5FxiaebYnhRj3rB5pjTspwDGuiSrlRxhZcwx59UdADGljOYH7z4WXboXXyHGLgtFalViOLn1MZCPF58NGiSsmQDXKnMhwzc2WNmW+JZW2vWjMWaNOHpHpZUMQTK5SlmSWpMDygaVNLJKBbSjqPTnGLBlUlLZkGkpRqCLGM5S7Ho0ydrLjTAWSPCnd1qVMDgtRjZnQZtORNpujAsGDPhZyraJsSGWCGNCzKDBjuE9SCSgcBYuIlsj4skWcapLVMlF6ztJ1aUDO7H1LZky6EwFPUwhJIlAdNRDatiJ2pg2WD9OFjqXJS0rOuwYk6t1kjV5tenK8nTryycgZl31jl3q9cmjaN20Scfl0NFIOsSzUGSxyvErBLJmyspkrV0ASi8UUDlFHlmVRS710Iqil1LqDkXrvIZEVVLoQShZO6F0ALI2TRWAokJooDdkCFxFArk8TVntkxDIlREuzEGoq3WwkdiA/ROqW4B0ruXhviLpM1cAS5lSudgydKWwuFLakKjiNRzZ0aYDEp7XRDdRBgJWeCTDQoZUWKyoqNNgzosCDPixVpkSyolhxZcWFHrpXQV4qIzXmQLb3PLLxG0MMo21IiVVGWgguBbC5HasClKzGMl+bEktJqUyVmUrJFam3CqFWkSFqhnUj0pVdimH/ANSPS7Tw5tnpmGygGQSx8P8AAF8uVIxIrRTkgozBWl0rKAhUVUQERSUQERSRQOUVUQEeeUQORKSJQBQTQQAUVUWCKKqIAFFMoIH/2Q==" src="https://github.com/PerryChen222/eai_project/releases/download/demo-motion-v2/track-2x.mp4" aria-label="标记跟随，双倍速"></video><figcaption>标记跟随　<strong>2 倍速</strong></figcaption></figure>
+<figure><video muted playsinline controls preload="auto" poster="data:image/jpeg;base64,/9j//gAPTGF2YzYzLjEuMTAwAP/bAEMACAoKCwoLDQ0NDQ0NEA8QEBAQEBAQEBAQEBISEhUVFRISEhAQEhIUFBUVFxcXFRUVFRcXGRkZHh4cHCMjJCsrM//EAJkAAAIDAQEBAQAAAAAAAAAAAAQDBQYCAQcACAEAAwEBAQAAAAAAAAAAAAAAAQACAwQFEAACAQMBBAUJBgUDBAIDAQABAgADEQQSIQUxUUFhE3GRIqEUgQYyQlKx8MHRFeEjYoJTM3JDkqIksnPxwkQWk2MlEQEBAAICAgICAgMBAQAAAAAAARECEjEhA0FRMnEiYROBBCOh/8AAEQgBjgDgAwEiAAIRAAMRAP/aAAwDAQACEQMRAD8A8gn0+nZghiDt70LgzjbKgxtYRBlhHRK+R27ZaYm22zIgoRhuEXCGQ2ibQqZInRNT4RGuThHCbtPiOEKS5K0V0gQGkupxJW1hNfXPkKj3OquLwojVTIggINc36xDVlTuhQVIcY5uBnFWzN3zT+6e6c98VtOgKywUf7S90r6ywUttJe6VGaEf3j3xce6kMbxdpQMGap++veJ9G0ULVF2dMBTnRMLe22bPAzCcIR+EJOxmkTthOceNKiKg2w3SJwop4wma0Gsb0QgU1mtAlDZaFE+hehZ92axOKUH6osqG2jZCuzXlPuzXlHI4DrR5somGp2OwhoZ2a8p3s15QnCPtOsOHdJDsl5TvZryicEUF4mGT4ADYJ08Z1a+IxvaNUfut64Ws6ygbbbTPkk6qpXxNOP7p7oQVHKZ0jlOfbutJ0ixJfGrC2knhFaF5CfaF5COThIlabbSAZzs6XyiAWn1pXJPEfopfKs0Aq8ABI6fR5HikCR1RD1UpjiO4QOZsOUHIeIv0Wp1eM76K/VJrRNaJk6OKE9EfqnfRH5iTfZzvZxyeKF9EfmJ96I/MSb7Od7OJ4oX0R+YnfRH5iTXZmd0RycIb0R+YmhhtzEmNM1pjk4Q/obcxN+hN8w88l9M2Fjk4Q3oTfMILkUvR9N2vqPCWW0q28W1VyPlAEqXyjaYjgE+tB6NS3kn1QzVOuXLmoatoBsrBxbiJhIMyOhJ6LzSOePjJlwq+UymKXQNfjHeg/xeaKoZDU7D4byZWtRfhUU+uY7yy/ttpixF+gfxeafegj5vNJrYeBBn2mZ5XhCegj5vNOegj5j4Sb0zmmDI4QvoI+Y+E+9CX5jJjTOaYnCG9CX5jOehL8xkvpmbRyeLYWb0x4WMCwKICTYSEBY0LEhRTm+yhgSNCRAAKU32MkAkaKcQyi+wn3o8mBTm+zicoT0efejyc7Kd7KJyrz0xTUs2wCUnMBNZ2tsJ2S+1l9IzaeP8CDtKn3Ays5qA16oPzn6zXTXLPe+FZIjUqW2GE1qNto4QGX51rLtl2LGfKhbbwmitxD6VEGmvjDP5UL4Jp1dlm6PPMsqKxIOsdVwPOL7JmovlGcXlBb/wDCOR7i42RNTJr0msHa3fOUOkcpquuoW2XG2aYl1DNz2Mp51VRqJ1jkZI0N4U6xClSpMr1EWUgyfXAx61NXpllJHO4vMtpMStddr12lNk5aRfoeRxSpoI6OcWa+bQ/uUw45r+kxw25JYiYtAk3hQfYSUP8AFDQ6ttBB7jArI0CNAnwEcBADgEcFnQI4CEHFWOCzSrHhYgwEjgkaqxwWFOSgkYEjwscEhDITRO6IaEm+ziGVZwaH7+XUPvGrp7gBsg2XuRapqVEY6jdtPQTyvLE9F8dnqohqB7FlHG4HEQD8xrFtK4OQe8WlS2G+XntagKPkudL3I0mxtbmQemQ1Sit9n6Sd3m3a1apsVfWTpPEXkAarC6sq9G2wB2dc6LZjyzswzRxqlWqtNV1M5CqNm0nvhq0MoZQxFANS+mwYMAe8G2zvmMXLNCulUKLoQRs6R65Iblr08XeNOrXJC+VdiL7WHH9Zn10QWbi1Meq1OoulhxHfA0xnfb7o656L7QUaddaOXRK1EcaCw27Rw++Ug0ckC+luUGPkspjLTN9d/VCTjKwuTttaDdllNs0P4Gei4e56Jx6TVlcOVGpdXT4Q5usHErzxMMl1pA3LcB0mWzEwGx6Wljfbe3LqhubjU6Odu4U1C+XU4ctPTJh0k3bMwvXEqAajBzTk6yQVkmTTKv1cSlV95AevgZEtu0ob0qjJLayQcpDk4OAjgJwCOAki6BHgTiiEKsIOqsIVZxVhKrFL5Vjws0qwhVhSyFjgkaqQhUiBApxopwlUjwkIBBTmxShoSM0bIQfn3eO3MqHm7fWRNWmG7+cn940alHKqLUUqe0c7eRJt5pD1uM6Z5iajqdKx2z1bD3HS3puXHvanVGrRUtttrOw8xPNQJ+ht1UBS3diqP6SHxF5O3ieDPKJ3duhcHFGO7CuA2oalFgeobYY2DjEkmjTuePkiTZWKKzFSG9Fop7tNB07FEWySWZYHUsoJOwAEk9QgFSaydtvmmvRj0WY9TPsHmko6wXdKGuMnNYbciodH/jTYslXWIollgzLJN1gjLJVlHMsHZZIMIOwiosCPUTIEeoki0ohCiZUQlVhS0ohSrMKsKUQg0qwpVmVWFKsQdVYSqz5VhCiEHAscFmgI0CKXAsZadAm7bIS8b9tP2s6kRt10h5jaUKqdo7hLZ7T4talkL22rWwYli2rWNWy3IAbLSn1Tw7h9JvrTt00m0ifpfFTTjUF5U0H/ABE/NNDbUQc2H1n6gQWRR/CPpBv1E6sERRWFERRExUDKyr7+qMmJ2Sf3Ml1oJ/PxPqEt5EqGWPSN+YtLiuPReuf8mOlYSMpY649GnSUbEUKPUIl1ku6wJ1gFEOsDZZLOsBdYijWEFYSQcQRhAqFgQgCLUQlZCm1EJURYEIUQpOUQpREqIUohA1RC1EQsKWIHKI8CLWEgRLoEYBPhNi0IOzWpeYiaylqbAcZAZaV6GNUrcRTUudvQBDPIyKR7cOpyKAFrikx8TPMHKnSedreEn9+ZxzKoqaGVTTAF9u3aTKirss1nhOyw7rxzlZ+PSQXZqi+ANyfCfpu2yeAexlZBvdWqkKBSqWPRc2AufXP0DsMG9CFmLMdsmDaZiQZUMT93fu8n/p06FIesajLieMp25vLzd8VOeWE/2IIlYGEEcQ9oM4gKLdYC6yVcQFxCKLYQNhJJxA2EAhlEJURKiELIaHAQhRFLCFhA9YUoiFhKxA9RCFiVhCwgiN41XRqABIBfb1yYpHyAZB73FhQblUEmaB/bEz2V8PmytLW0kw1KmrnzkZlUcmoUNF9IHvdckqTalBnLp6/drvttv7ddtbnjpNcXX90OUvjjZj5+xV9gkPvWurbrz7fDSceaGZVbsaRaVLDyKOdi5uLWqimauoAk22Hp2zs1B5HlEikBe42WPq4SGk5vWj6M7UtQbSx4G47weuV+dmvTLZIY2ZXxCxo1DTLCzWttHI3HCe8ez+ZXfdlB6zmozAm542ubeafnfplhp783hj01o062lEFlAA2Sd+jH6NWsGW5mtVxsnk/slvLLzcyoleq1RdF7HneercBOercU7TKl7OeVSzav9TNyD4G0s7uKdKq5+FWbwF5XPZhCN0UGPGq1Sqf53JhKxNB2hLQdokG4gTiHvA3iUc4gbCHvA2ERCLHrEiPEhoesIWIEesICVhKwZYQsUiVjxBQY9TCUZvcf9Op5Ov1khin9sQHem3EfqsfCB429cRKYDPY90z2VOlsVrCcFl4Sv/nWEPjPhMnfmH8zf7ZOKcN74r6aJE8tZzcmXPeGYuYn7Suesi0rPozn4GlQYrGd5T0Vt7zbfWQJCVdK1GC8AxA7ry05mOfSKRtYU7lr9W2VFjdieszu0/GMdzaS9o6rzMlfQbn3z4QDC2116rmWdLEzL2W5VpMxePZbdlPEtkAszOtiDYBRPRSZ59u1s6mlqdIMOi7SxBt6P/pUV72MyGx3feR6PujMfpKMi97+SPrD930PRsHGo/JSpqe/SL+eVrfGvIqbs3cxBarWFatbh2dHyj6idkuJMKWWg7GMJiWMSHaCvCGMGaIg3gTQ14G0BCiPEHEeslYhY8QcRwhAQI8GDAx4MJEAxwMGEaDEDyocEHaD0QUbvxf6S+EJBjAYkMMHFH+knhOnDxx/pp4CFXnDEo56C8AABFriryklacfyUY8gT5onLxneOSr5GWB0aj6uEox4yaq1NdXJbmjn/AJCQRnbx4srcpXd4vUY8l+sslAE1Fgfs7jiuci44BPvl4o4IVr2nN7Pya6+NVm3aSEWWVW2SAxk0gTO9844G7q9Vff06KY6TUfyVt9ZECgd1n0/eudn8UpWxKB6LJtqMO9pbSZDbpxPQMDHofEFu55u21j4mSZMIOkxDGdJiWMAlsYMxjWMFYwEljA2hDQVjEhlYc48GAqRPkf8Ac2cLSWiUBjQYKDGAwgMBjgYEGjQ0QHAxgaBBo0NEjA0YGgeqa1QgM1RdaulCmalQ2VbXPrtFapCb9e27K/XpH/IQwE1V3hh0GC1cijTJAYB3VSQeB2nhI+vvbBrY+SKORSqstGo1lYHYBa+yebPvLduRQpU8+nUepRQorLrHk9FyjC/rlcya2B5XoyOmpbHa/D+Ymdt9frxmdss7ZAJUF623ilh62EDiaZ8po2Ocmpnd+XXwT21PgWsb+63VPZMGvTy6KVUt5QBI5HkZ4ziVkWk1GsD2dbarD4XHAye3DlVcXMOMKoGvYPiUnonLv21nT2RNkrWe3p++MLC408cel1uVxspg+vbJIZT0v79MqB8a+Uv4iQfs+4yq+8c69+2r9mn/AI6QsPGRBXzVMFoNrmC8AHloktEl4hqkSazQVmmDU64OzjmIjhpmgrNMvUEFaoIBxUfQqki9iIUKyKeO0yp0hkhtoqeDQ3sqthZX8DMvLoxFl9JQdM0MtOY8RKZUuDtmQ0HKq4arx6ZT5jxmxnUua+MpimOEeVPDVcfT6XzL4zX5hS5jzyoAiPFpPLb7HhqtP5jSHT5jO/mVLn5jKteY1R5bfZ4a/S3fmdPn5pC75z0q4ToCdrJ0cjIzVIzeVXTj/wAwlabbXaTPyG2us1twqOQfLPqgcIrnyzF0l7R1U/EQPEz1Hnd0JS4sYzUbDZt6RLU25qCq2io9zwJsR9JG/lzIw1PsHLpmGvt0+219W/0YFatj06ezybkG23aYXu/CallU6u3yWBvwhtFAvRJJX09E5Nt7muqeuJ/N3saeLWYLwRrbem1hAN0ZAw8GioQaiupj0ktt2yub0qscbR/UdE8TJMOVAUDgLeEzzePa8TKynelT5R54s7zq8lle1tynCxMnz9qxPpOneVXksQd41v4fCQpZpnW0JwlGz63MeEHbPrH4vMJHM55QctDAHtm1vmgzZlb5zAi8SWlJynv/AMi3n/VX/wDWn4Sybjy967zyQpqjsk21DoX/AG3t0zz/AB6D5FVKVMXZyABP0BufdtPdmIlMe9xY9LMZq5Vb9qcGguMtdUAqBgCR0g855zRo9pckhVXazHonq3tKR+XVzxKWY+ozyGlnUvR6lNgyszKR0jZJ218tdNvHaZSjjt7uQt/4lK/jGnDqgXXTUH8DBvNMYW6MrNpipT06D8RMmae4spG8mopI6FNjM2uf7VxvJNiCDH6aqoHKNpJsDbjLPQw6+S+h6JV6bKO0cXJXpnoFCggoqpVT3gSpplF9mHiZqHlObTPaa+LjCk5alTOwj3Rt808lbDr62AQ2ubd15O04r03mwDbIveClqQTnLGMLI+TziRW8MepRKaxa4JG2H1fnB9n4VR6/9xu+EYI1ZVPvg9f+43fJDdFM1c6kgtc6uPD3TPS2/G/p52v5z9rcYIwvLAd3Vj0p5/wiDu2vzXzzyHqZRKC0Ikom7H6XUeqEDdZ/qjwhBTc46q2GnOrq/wBokmbzuXg23rg0jU95azXtwsJOnda/1G8Ib1Ezuq9tmCSJY/yun87eaZ/LKXzPBlSuajMajLL+W0f4vGc/LqP8XjHJVYkxLXls9Ao8j4zJwKA+HzmHIKaQYltksucuPiUS+gE8FFztMotSq1Qknw6BNdZlltZHunsvuJsQHJyUtVOxVPFB+Jl2ycgU0Ygi42KL9PM9Uqu7t61clbGyjkPxMJz69LHpvWqnyETUesg7F9ZM1ctVL2k3i1HFGNqvVrgF/wCGmOrmxnl4hmXlVMzIqV6h8pzfuHQo6gIIJYLNuLelXd2Sm29FyFqIeFj8XeJ7ihoX7RbE22ET82OdFMmen4W91y8WlSpjQVRQ7E7bgdEz2k7XM0fl73IyXKVD5BtoTYP5jM4O8M/LydHpHZrtJvaw6hBxh0Gcu1iW4mfLpo1iMdNRIs1Rj5Kjko5zPlGvBPJnV61OpTdtZRrA8LwBladpKKVyOnjNkzHa8q1114wjS0pftA5FbHHDZ9TL5czzn2kb/rqA5KnnYzX/AJ5/6T/afb+FUqvtqN3mTXs8L70o/wA//aZCVNrt3yxezaat50yOhXP/ABnoez8Nv049Pzn7erFCeEz2b/MPCEaTPtLTx3oldnM9iT8REfoaa0GJVDIQ/n2Ep22x6xEs5Uyv5alfaDd38VCuPrLVoPOVt8JnyD0NMGm0P0GZ0mSpHdmZkoZIlZjTCUUaUwaZkrpiisQUH2gpsKVM9Go38JSJ7Ll4q5VF6TrsYceR5ieWZ2BWwX01FOk+6/wmdPr2mMMPZL29H3LXsbcjIv2m3qMqouLRcNTp7XIOxqnLuX6ygpkZBFjVex4gHSD32tHBhN8OduMUXi1BYw6y46a6h/xXpY/bphIPKNlVOk7ZbvZ/GyUNRa6WQAaQw6TyPK0pZqFqgci5vew22ttnqm7KvbYlF731Db1dXqmPsuI29c8pMUk5fWPVFHAATAEaJyukzZNbJiatAW9k8r9qlcbxoN8LCnbrs1jL1W3pQSp2NINkVelae0L/AJNwEo/tFUrVK+L2opIRfyFbUy7QfL5dU39Us2iPZM6VTn9498uHsmt8+o3y0m85USnE7ZevZBb18lh0U1Hi36Tv9v4bfpx+v849NuOU+1TlpyeQ73dc+19UyROWMSrG8GI35uk/w5A/4y26jKfljtfaDd6f0qFaofXsEteky78JnyZqmdXdMFYuxkqMueqLLTJDRZV4l0tFFjzmGYiI7ReYiTSx5wKtTSspV1Dqeg7Y01F+aKNRefmiXi4dR0iFUqiOwUXYk2AAldvJah+xivW4PUPZIekDixH0nouBPHNx8TYqiq447fIB5dcT+aVWbV2dAX501Y/8gZXEkvh41TJqpTQXZuA+88gOkwZwMiz4GQKzE1MNWOkqHoUyHXVsvZfINht2iWzcmDVxKNRXcOpcmmRy52O1Tfip4ERlBcbdlBKT1aabOLNp1HpPGSWHXxqvaik+snTUuLaLe6bbeNwL7JzW8s+HRJxx5HhBNWA6Ywrp4zo9fhMbGuWL9V/GR28ajU8OsxDAAeUVuDpvtse6S9++D5VNa+PVpm/loy+IhnYhsWguPTUY9FFUgG4HvX6Sb7bzyn2hp1MTMLuDtZjxvcMbj7xPUN110bd2M1RgCECMWYDah09PdKX7UdhWqKVem40C+llNiCeNj1zo9WeeGXtxxefAq7Erb/K429VjwnpnsagSlUq7LVKvYMo2hWCdojX/AIvKXvtPNFoIDe1+qWahvnLpU0xqLpRpg30U1AO3idRu1zzvPRkmLy+nD58Y+3tl0nxKRAOwdwnZ4lekbdPsJ9cfYRF58WCqzHgoJPqF4lWN3sMnfm8sk7VorTxU9W1vPLbrXlKj7MKTgVMhuOTkVqp7i1h9JaZW3YRsuOUwW7pm8yWki7dp3UeUUWmNUS2T1CIb/FfCaJiSYl8SeS+aLJPVOExJaAX56FpNZSlaWHSCk/ta7DpLn9JcqPszjrtqOX6hsEs9HDpUxTKooKrpDEbbKxAFzO3/ACTDmnrrzjB3FmZNmZewTm3vHuX8bT0XBwKGCmmkpufec7WbvP3cJICmeceqdc59t7W80mqi+0YqNkYwFrdlVO2+zSQfvge7srXRKBtJJ7J9Jtsc0/dPMNJDftHIyN5Y2PR0Mz0GUar7LuSTccNg80ouHkeiudg1LUpkdZSoGN9vDyZ0+vHGRzezPK4folms4UdfgthK9nb6bEyhjpQeqdl7X236FsDeCLvvHelj1jkYyOyE1Kbl/JLG9hoU8ItvaDGH/wBqh/LRrP8AUrPa1mn1HmZv99raG1ojvqQ8dGq20jgwBs1pX94b5o4asurVUtfSLHTtHvbdnV0yk7x3/Vq3Wk66QDpqdmEqC/HSbsVv1G8pFQZRBc0q4vt1FGsfWR55h7f8dnnWX/Tf13bXP8qsGXmGurJwXWWVSS4udtzfaD1A2gWom/WJDh8k/D6yJ6J7IYS59TIp5FGnWIRGUPp2eUQbXI6phtv4tx01kz4yp6rYADohmLQevXp00A1OwAvs8Z9m0+wzcqlbSKdaqgUcBpci3qknuJS+9MNRs1VUG3htNob+Of6M/J66DYAdQmtUnhux+monqBmxuvnV8F/WeTw2+ndz1+1d1GR28qxp7vy227KFT/tMsOXRGNU03JuoINgJVt/VAN0Z20/2SPEgQSeRzmObjHZ7qw1AP9lT47fvk1dvlPhBN3EJg4q8qFL/ALBDjU6oL3RK8o/CZgh+Xnju07os1ICUVeY0NGGqeuJNSAWijcxFFDzE+NSLLxLhT+IRRTrE6Xii55GJZFOPFPyF72H3/fGgCPCjQ3UynxBH3CXPkb8BgkaqCbsIPmZCYeNWrtwpoW7z0D1mwk9iplTXk7z3hXphj6JRCLpvcspFwCNu3y+Egd7piaQaF/e1anREY3t0hVc9eqXj2bx2pYPbVPfyXNVj1Hh959cm6+78LKSolSihFT3iAA3qYbR6ptymtZ4t1vXl4i3R3Rd5aN77nG7kD9rr1O1lAtpS+y5JuTzlWJnp67TeZleftONxT6dQ021LYHoNgSO64Mc+TWq/3Kjv/kxMj9UyCLbSx7r/AHTRA64HISX3fvH0Eu6aSzLZSRfSehh0X65W1pKx595/Ez0jdfslXr0Vq1qiY1Ei99hJHUL288GcdwqHUqVKtV6jXYuxYnmSbkyz+zysd64NgT+/T2fzbfNLEfZzdq1AtPeRJvbbQFvEVJ6Lubcu790jtFcVKzCxquVFhyRb+SPE9cjb2a4VrLlbp2BnKoLxrUv96/jM+m4/9S/+Ks30Uzjy0B70S6035Er47Z557S+TuXM/xUeLrPRMrKo1KLLarfYQeyqAXvzKgTzX2pf/APynp9NWrRpjvLg/dMdp/KOjS/xx9LFjLpx6I5U6Y/4iOKz5ToVV5ADwE+LzO9tWCvVF6eoTZeJLSS+I7oojunxaJLwC0bc4s2iy8UXgE0xZMVqMWah5GJHhhCqJ1F15obd6+V9xkE+M6baNTh8J6fWIXh1wzK4vqpt5Sk8OYt1yp2N6HapUN/1GyamJu5T/AH3D1OpFPT5z6pZ6yrSZuAAOw3PDo8088oZC5W8snMZjpT9ukeobNnq+srWef0navRVrUaKqikBVAUDkALCONYaCwnnlfMDbEFuubXelRKRTibcTHiOYB3pXqZD1dbXAvbqlRLA3ttk3VcuHJN7iRYpLy8J6X/P40/24ff52CbSeUXbv9UlhQpm9nI2bA3DxG2BNT0tbzjhOiueFqL3tY/WH0a9eldEqVQLe6GbRfuuLxa07jytvqhKsqcBeSVlwKxKXqotw2w6Rw657hulqNfGQhKfD5V/CeA4fa1W024z3HcFBsfGAJvOffDWLWABwAHcJu8UDNzEQ2SgqAAgEX4Tx/MP5nvmnjJd6G7m7Wsehq/BE/l6fXL/7Sb0bd+GtLHGvMy2FHFpjjrPF7ck587SCwt1ruiguPsqOfLrVDxqVX2s23r2Dqk7eJlfr8bX+xJPXc9NpnVbafAfjNtY8VEUV5C0wdTjVOX28YvXfri2pnqHqP288SaZ539X4kwE4t1j6nzRV/wD22zzCYKG3H6/pB2VvmA7gPvJgE47T0nu2Cd0ub+6vngJVv6jbeUQU5sxgEcwT4mv1X+4TIemuwbLdUj9A6/GcK2+AxK+uKVrmmnhb6SvVvRFq6whVrWLKzDxF7HwkvXJtICqmm5MYlA79zvR8YkMbshRe/h5gZSsb9uio57T64dvyuKrUqA2larX/ANq7PPAb2m/U/bPPn9CNcSTMaostEcm0kNVioF7qeE4cCuly2ojosOHfPsWu9GtqQ2Okjny5ySbeGSf9VvMPoJv69rrPDHeSofQy9fmg5Vr8DJB31G5NzFdoo6R4zb/JWXEhabHjshSIIvt6Y+JfGfDLpj4h55F2tOF03U2NQIao6r3z0fH3/uuiljkD1I5/+M8G9OpjpJ9RnfT1+VvD9ZFXh743tXupODVm7qZ+8iCv7abuQE9lkEDabhF/+ZnhZz+SHzQOvlNXHZ2sDtbb0coBw9Jw/aOnkb1r73ycZ6nk9lg09YAoUuBbaD5bc+sy3Ye+F3tUqnsuy7ML8Wq97/wjlPDxkVbAKgsNgtcz0j2QWq6ZTVF07aYU2IvbVfjI26VJ5i8mwir9UIKdcSQRwmLYM22DG8MIPIQdh1jz/hAIUqemKYfb/wBmPNh8Q8P1iSBzPh+kAhysxYcvr+EY3fFmx+36wCWSOX28Yo25W8P1myq8ovyeS+ESuejtGAvYcSeQHE+EruVl0xUrKnvqAQtuAb3e885NPl01R1U+U1gTfo5es2lVqUlpmrWuWdr+q58lB3ffFM8vPq2Ky5mKzXPbtWYX6bNpv4gx9bHYHYJPb3phN+brxV4UaCr3nyix9ZvJd8QHjNtrjCdfOXnxovynwx3MvJwkE56NTEnkrioL49bbpVu+DNi5HSH9Z/WehOKajokNXddsqbIusUtqZXjMaZKVyCYIFvNMs8BwIbj4/atbgI+lj6pZ8PEAtsgtVNXMXceM9i5c9xtLNQ9nd2220mbvYwnGpWlhpCwmeavEQFTdO6cKjVr1MdAlJS7X6vx4CC+zm6aLYzZmRQTXlsaqqV2U6XwKB3bfCN33fPyMTdNMn95hWySPhoUze38x+6XqmiqoVQAAAABwAHACV1EhEwsdeFJB/Kv4QpaarsAt3fYQkbJu0gQhXqiT0jhDysHYCJR7A2gjLJJxBGXZAKMYRRENZYMwgUFJ6ohjs4fSEsLRJEAhCZkmOMXEUJj1KoKMhDXGz419duB59MmqIr1MyhSqOlmbtGVV+FPKNy22Ujd+PWp3DUXZidjM5AHhtlq3WKunMqtUPkjsU2lrM/EjVfgJXHynPhD5yJke0ahnYgozklrWvqNgegScOEqeVQr1aZ/y1qe8GU9cc198V01g6E2syg32Do4STyKNXGpXFXZcAqo0XBPVDfgNflae0ui69Oq3laeF+m0CqVAIMLIgVdgA4QWo8mLZq1OMg69S8JqvIiqxmkRQ7bTDKNMHogaKSZN0KfCGpSGPRHKWXHpgSLoJJ6itpC0rRWHPWpY1F61UhUpqWY9Qka2RSxabVazrTReLMbD9T1Srg1/aasvkvR3bTa51eS2UwOwW+T7cYZE1P+zlGpkekb1rrapmt+2Dxp46+4B38euwl4USPpDSAq2AAAAHAAcBDkvDblAsC81aZF53bAXCBBnAhBBgr3gEM4gbwhywkdULRFxoE3GdLPzgru/OBTrCDkTjO0SWMAumYMUXaJLNAKtBN4Y6EiqpAHTt+sKxczIoYYQUe0L1DUbo48DN5T/tBAdrkLJWy06aW+X6TSdVN7inbvyKjZ2ZWFFnLG1r+7t4GWS1SqQ1YKoBuKY27ebH7pA7mYXy3+ar+MnHqCO3Z16adhAKjiaaoIDUqAwQckVGEj22wh3EUNstBtJJN0BIymOqSiEIuo2UDaSdgEAxN0rReVvelikUaKHJyG2LSTbb/Ijh9ZXRk5W8SaWHelS4PkEeZJad3bvoYK2pLdj71Q7XbvP3RxjsckY26a2bUXI3rU7UjamMv9mn3ge8fsby807KAFAAGwACwA5ASMW8OW8GU4SyMIehkVTMPQxAeJuJB2TV4UtX2QZh1zZNoK9Qd326oiHqSOqW6/t4Qp2B5+eBVLcoFAnZb8L/AF+sFLAjhaFHuEEYgdAkiQzgdAg5c9X29cczgdAHqH4wZnHV5oVMFm+1osk9U6X+32EUST0ec/jAKtu/7yauA2yZruOw1cqZMiN5Jo0Hr64rMyCtKov/APIfSaTpnbisblX/AKVmsfKdjJV7dfmkNu5wmHTHeeHXCmqjr80F7GdGOftsgbH7XnHrDr80FNUcjCFrptNLaBtWA6DA2yXqHRT8jmTx9UOAynXyqWONvlOeCLtJnaOLWzWD5RKJ0UBe380DxuyoeVo1P0sxuf0kqufb/Tv/ADfpEzys9ALTUKoAA2AAGwkmjdXmlNXeRH+mPEzf5xUXgiyMVfhfFb7WhaP1/Sea/ndcfCo+3fOHfmTzt6o4B6wj26ZII/WJ4kd95Z+Nh4RDb3yTxqP4ysJe+dqg+Jft658cikOLqPWJ+e23tkfO/wDug53nWPSfEw4B+g2zsZeNVPEQF95YnTWTxngpz6x6Yk5dc/FHicx7fU3phj/WB7ryPfe+L8/mnjnpNb5pzt6p+Ix4nk9XbeuN0MfAQJ960Oi577TzTtX+YzHaNzPjHieT0Rt60uVvXB23pSPOUEueczqMeJ5rsd5p8oPef1i/zIDgqj7dd5TNR5z7UeZh4w83/9k=" src="https://github.com/PerryChen222/eai_project/releases/download/demo-motion-v2/pose-2x.mp4" aria-label="直立再放下，两段拼接，双倍速"></video><figcaption>举起再放下　<strong>2 倍速</strong></figcaption></figure>
+<div class="copy"><div><h3>跟着纸上的标记走</h3><p>腕部相机测出标记偏离画面中心多少，底座和手腕随之微调。</p></div>
+<div><h3>根据示例选姿态</h3><p>Qwen3-VL 根据举手图选出预先示教的姿态，控制程序下发关节目标。</p></div>
+<div><p class="meta">两段均为真机实拍。举起和放下取自同一录像的两个片段。</p></div></div></div>
+<aside hidden data-cue="按一次空格，两段依次播放，共 20.1 秒。也可单独点击视频。">我们先做了两个基础实验。左边，我移动纸张，腕部相机看到标记偏了，机械臂就一点点调回来。再看右边，我们给模型看一张举手示例图，让它选出我们事先教过的姿态。机械臂能直立起来，也能放下。可如果现在要它从桌上夹起一块积木，怎样才算对准了？</aside></section>
+
+<section id="geometry" hidden data-sec="30" data-ref="inspect">
+<h2><span>01</span>画面里对准了，为什么还是会夹偏？</h2>
+<div class="panel"><figure class="graph">
+<svg viewBox="0 0 610 315" role="img" aria-label="等比例示意，蓝色方块宽 20 毫米，夹爪中心向右偏 7.7 毫米">
+<defs><pattern id="grid" height="25" width="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#dfe6ed"/></pattern></defs>
+<rect y="64" x="24" width="562" height="210" fill="url(#grid)"/>
+<rect x="151" y="79" width="180" height="180" rx="5" fill="#d0e1ff" stroke="#2563eb" stroke-width="2"/>
+<path d="M151 67V46M331 67V46M151 55H331" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="241" y="38" text-anchor="middle" font-size="22" fill="#194fb0">积木宽 20 mm</text>
+<path d="M241 68V270" stroke="#2563eb" stroke-dasharray="5 5" stroke-width="2"/>
+<g id="jaws" transform="translate(69.3 0)"><rect x="106" y="99" width="32" height="140" rx="5" fill="#334155"/><rect x="344" y="99" width="32" height="140" rx="5" fill="#334155"/><path d="M241 69V269" stroke="#b54114" stroke-dasharray="6 4" stroke-width="2"/><circle cx="241" cy="169" r="6.5" fill="#b54114"/></g>
+<path d="M241 268V287M241 278H310.3V268" id="distance" fill="none" stroke="#b54114" stroke-width="2"/>
+<text x="488" y="151" font-size="20" fill="#334155">夹指</text><path d="M478 145H445.3" stroke="#64748b" id="jawLine"/>
+<text x="275" y="307" text-anchor="middle" font-size="21" fill="#b54114" id="offsetText">偏移 7.7 mm</text></svg>
+<div class="flex"><label for="offset">平面偏移</label><input id="offset" type="range" min="0" max="10" step=".1" value="7.7"><button class="minor" id="resetOffset">复位</button></div>
+<figcaption>俯视示意，夹指宽度与间距仅供说明</figcaption></figure>
+<div class="copy"><div><h3>相机看到的是像素</h3><p>手腕下探时，镜头到积木的距离也在变。要算出落点，还得知道积木高度和指尖位置。</p></div>
+<div><p class="metric rust">7.7 <small>毫米</small></p><p>一次手动定点时，底座少走了 5 个刻度，推算的平面偏移接近蓝块宽度的四成。</p></div>
+<div><p><strong>能不能直接把抓放动作教给它？</strong></p></div></div></div>
+<aside hidden data-cue="可把偏移滑到零，再点复位。这里是误差量级示意，和开场的偏移试验分开讲。">腕部相机跟着夹爪一起动。标记在画面中央，并不能告诉我们指尖离它有多远。再加上舵机带着负载运动，也会有误差。有一次手动定点，光是底座少走五个刻度，算下来就偏了七点七毫米。蓝块才二十毫米宽。既然每一步都很难写准，我们就试着让人带它做一遍。</aside></section>
+
+<section id="pair" hidden data-sec="31" data-ref="teach">
+<h2><span>02</span>用 A 臂示教，让 B 臂跟着抓积木</h2>
+<div class="panel"><figure class="graph"><div class="pairline"><span class="teal">A 臂　手动示教</span><span class="blue">B 臂　通电跟随</span></div>
+<svg id="arms" viewBox="0 0 950 329" role="img" aria-label="两台 SO-101 按肘关节相对位移跟随的示意图"></svg>
+<div class="flex"><label for="elbow">肘关节相对位移</label><input type="range" id="elbow" min="-45" max="35" value="8"><button class="minor" id="follow">演示跟随</button></div>
+<figcaption>双臂遥操作示意，两台 SO-101 各自记录起点。</figcaption></figure>
+<div class="copy"><div><h3>先对齐，再跟随</h3><p>A 臂关掉扭矩，保留编码器读数。我们根据关节方向和标定行程，把 A 臂的位移换算成 B 臂的目标。</p></div>
+<div><h3>模型该学哪一个动作？</h3><p>夹住积木时，A 臂还能继续合拢，B 臂却会被挡住。所以训练标签取<strong>实际发给 B 臂的指令</strong>。</p></div></div></div>
+<aside hidden data-cue="拖动滑块或按空格演示。本段按陈琪沛主讲撰写。">我们用的是两台 SO-101 从臂。我提供了其中一台，也负责把两台机械臂的动作对齐。刚接上时，两台机械臂的零点和行程不一样，直接复制读数会跳一下。我们先对齐姿态，分别记录起点，只传递相对变化。这样人带动左边，右边就能跟着抓。我们把右边实际收到的指令和当时的图像、关节状态配成训练样本。</aside></section>
+
+<section id="act" hidden data-sec="25" data-ref="policy-demo">
+<h2><span>02</span>经过 14 次示教，B 臂能自己把积木放进盒子</h2>
+<div class="panel col vidbox"><div class="row"><span>ACT 模仿学习　<strong>10,000 步训练</strong></span><span>固定起点，原速回放</span></div>
+<video muted playsinline controls preload="auto" src="https://eai-course-2026.github.io/eai_project/media/b-act-10k-demo-30fps.mp4" aria-label="ACT 自主抓放，左顶视右腕视"></video>
+<div class="row"><span>左侧顶视看搬运路径，右侧腕视看夹爪闭合。</span><span class="teal">每段执行 30 步，提前 2 步计算下一段。</span></div></div>
+<aside hidden data-cue="讲到“人已经放手”时按空格。原速视频 16 秒，约第 9 秒抬起，第 14 秒入盒。">同一个起点，我们录了十四次示教，用 ACT 来学一段接一段的动作。现在人已经放手了。看右边，夹爪合拢，蓝块跟着抬起来了。再看左边，它把蓝块搬到了盒子上方。我们提前两步计算下一段，让动作连起来。那么，换个起点呢？</aside></section>
+
+<section id="shift" hidden data-sec="35" data-ref="policy-eval">
+<h2><span>02</span>蓝块挪开 3 厘米，三次都没抓住</h2>
+<div class="panel col"><div class="row"><b class="score teal">原位 9 / 9</b><span class="meta">原位启动 10 次，1 次未复位中止。每个偏移方向各测 1 次。</span><b class="score rust">偏移 0 / 3</b></div>
+<div class="triptych"><figure><div class="crop" style="--n:0"><img src="../ood-failure-sheet.jpg" alt="积木在夹指右边"></div><figcaption>右移后，夹爪在左边合拢</figcaption></figure>
+<figure><div class="crop" style="--n:1"><img src="../ood-failure-sheet.jpg" alt="左指压到积木"></div><figcaption>左移后，夹指撞到蓝块</figcaption></figure>
+<figure><div class="crop" style="--n:2"><img src="../ood-failure-sheet.jpg" alt="夹爪落在积木后方"></div><figcaption>前移后，夹爪落在后方</figcaption></figure></div>
+<div class="wideNote"><b class="rust">ACT 真机评测</b><p>三次夹取时，底座转角指令只相差 0.07 个标定百分点，机械臂可能仍在重复熟悉的路线。</p></div>
+<div class="wideNote"><b class="blue">加上语言指令呢？</b><p>我们还微调了视觉语言动作模型 Galaxea G0.5。小规模测试中，指令遵循仍不稳定。</p></div></div>
+<aside hidden data-cue="指向中间的开场照片。原位的九次有效试验与上一页演示分开统计。">原位有九次有效试验，九次全进盒。把蓝块向右、向左、向前各移三厘米，三次全夹偏了。中间就是开场那张图。三次底座转动的目标几乎一样。模型可能更依赖熟悉的路线。我们也试了能接收语言的 VLA，表现还不稳定。于是我们换个思路，抓偏以后，能不能让模型自己决定再看一次？</aside></section>
+
+<section id="agent" hidden data-sec="25" data-ref="guide">
+<h2><span>03</span>夹爪抓空后，谁来决定下一步？</h2>
+<div class="panel"><div class="roles">
+<div class="role"><b class="mono teal">S2</b><div><h3>通用模型决定接下来做什么</h3><p>模型调用工具，读取结果，再选择移动、重测或停止。</p></div></div>
+<div class="role"><b class="mono blue">S1</b><div><h3>局部策略执行熟悉的动作</h3><p>ACT 已独立完成抓放。由模型在同一轮里调用 ACT，还需要验证。</p></div></div>
+<div class="role"><b class="mono">S0</b><div><h3>控制器执行并回读</h3><p>控制器检查关节限位、下发指令，再读取机械臂的实际位置。</p></div></div></div>
+<div class="decision"><div><h3>合爪后，再看一眼</h3><p>根据新的观察结果，模型可以选择不同的动作。</p></div>
+<div class="flex"><button id="empty" aria-pressed="true" class="chosen">蓝块还在桌上</button><button id="held" aria-pressed="false">蓝块随夹爪升起</button></div>
+<div id="action" aria-live="polite"><h3 class="teal">退开，重新测量</h3><p>先张爪抬高，露出被挡住的蓝块。重新测量位置，再决定从哪里下探。</p></div>
+<div class="meta">决策示意。Harness 是模型用来观察和操作机械臂的工具与执行环境。</div></div></div>
+<aside hidden data-cue="空格可切换反馈。讲清这是一段决策示意，下一页才是实测。">这就是 RUA，也就是 Robot-Use Agent，让通用模型通过工具来操作机器人。我们给模型一套工具，叫 Harness。比如夹爪挡住了相机，模型可以让手腕退开，重新测量蓝块在哪里。底层控制器负责把动作做出来。前面的 ACT 是单独测试的。接下来我们固定同一个 DeepSeek，只改变它手里有哪些工具。</aside></section>
+
+<section id="trial" hidden data-sec="29" data-ref="trial">
+<h2><span>03</span>同一个 DeepSeek，工具不同，结果差多少？</h2>
+<div class="panel"><figure style="width:485px"><img src="../story/positions.png" alt="俯视图中 P01、P02、P03 三个蓝块起点及左上角的白盒"><figcaption>三个起点相距约 5 厘米，白盒不动。</figcaption></figure>
+<div class="copy"><h3>21 局有效真机试验</h3>
+<table><thead><tr><th>工具组</th><th>模型能做什么</th><th>成功入盒</th></tr></thead><tbody>
+<tr><td>Bare</td><td>读图、读写关节</td><td>0/3</td></tr>
+<tr><td>Minimal</td><td>相对移动，开合夹爪</td><td>0/9</td></tr>
+<tr><td>RUA Full</td><td>增加测距、绝对定位和低位纠偏</td><td class="teal">4/9</td></tr></tbody></table>
+<p>后两组每局最多用 50 条命令。<strong>完整工具组在三个起点都成功过</strong>，其余 5 局都耗尽了命令。</p>
+<p class="meta" style="margin-top:19px">成功标准为全程无人接触，机械臂退开后，蓝块完全在盒内、可见且稳定至少 3 秒。</p></div></div>
+<aside hidden data-cue="重点比较表中后两行。硬件或服务异常已剔除并补跑。样本量小，双侧 Fisher 检验 p 约为 0.082。">这次把蓝块放在三个起点，共做了二十一局有效试验。重点看下面两行，模型相同，每局都能用五十条命令。只给它基础移动和开合夹爪的能力，九局都没完成。加入测量、定位和纠偏后，九局里成功了四局。三个起点都成功过。我们再来看它具体是怎么抓的。</aside></section>
+
+<section id="p02" hidden data-sec="40" data-ref="rollout">
+<h2><span>03</span>这一次，DeepSeek 第一抓就成功了</h2>
+<div class="panel col vidbox"><div class="row"><span>RUA Full　起点 P02</span><span>全程 23 条命令，实际约 232 秒</span></div>
+<video muted playsinline controls preload="auto" src="https://eai-course-2026.github.io/eai_project/media/P02-combined.mp4" aria-label="P02 起点，DeepSeek 通过完整工具抓取蓝块的加速回放"></video>
+<div class="row"><span>左侧为顶视，右侧为腕部相机。</span><span class="teal">加速回放，约第 28 秒到达盒口。</span></div></div>
+<aside hidden data-cue="翻到这里立即按空格。第 28 秒看盒口，直到机械臂退开再翻页。">左上角是白盒，蓝块在桌面中间。现在看右边，夹爪靠近蓝块时，腕部画面有一段几乎全被挡住了。模型要根据工具给的测量结果和动作反馈，决定下一步。到第十五条命令，这一局夹住了蓝块。再回到左边看，它把蓝块送到盒口，松开，退开。确认积木还在盒子里，这局才算成功。四次成功里，只有这一次第一抓就抓住了。</aside></section>
+
+<section id="cost" hidden data-sec="26" data-ref="case">
+<h2><span>03</span>四次成功里，三次都经历了重试</h2>
+<div class="panel col">
+<div class="row"><h3>每局 50 条命令，花在了哪里？</h3><div class="legend"><span>直到夹住</span><span>夹住之后</span><span>剩余额度</span></div></div>
+<div class="chart" id="stats"><small>成功局与起点</small><small>机器人命令数（条）</small><small>用时</small><div>P02　首抓成功</div><div class="track"><span style="width:30%">15</span><span style="width:16%">8</span></div><div class="time">232 秒</div><div>P03　一次重试</div><div class="track"><span style="width:54%">27</span><span style="width:22%">11</span></div><div class="time">521 秒</div><div>P01　退开重测</div><div class="track"><span style="width:60%">30</span><span style="width:22%">11</span></div><div class="time">545 秒</div><div>P03　多轮调整</div><div class="track"><span style="width:72%">36</span><span style="width:24%">12</span></div><div class="time">803 秒</div></div>
+<div class="wideNote"><b class="teal">差距主要在夹住之前</b><p>首抓成功局在第 15 条命令夹住，另三局要到第 27 至 36 条。夹住后只需 8 至 12 条。</p></div>
+<p class="meta">计时包括模型推理、取图和机械臂运动。有重试的三局，耗时约为首抓成功局的 2.2 至 3.5 倍。</p></div>
+<aside hidden data-cue="比较最短和最长的深绿色段。四行是完整工具组的四次成功，不是全部试验。">对照四次成功，浅蓝色是夹住之后的搬运和检查，长短差不多。差得最多的是深绿色。最慢那局到第三十六条命令才夹住，前后花了十三分多钟。重试给了我们把任务救回来的机会，也消耗了时间。模型需要学会判断，什么时候值得再看一眼？</aside></section>
+
+<section id="smile" hidden data-sec="35" data-ref="outlook">
+<h2><span>03</span>换成画笑脸，模型还得知道何时抬笔</h2>
+<div class="panel"><figure class="graph">
+<svg viewBox="0 0 455 275" role="img" aria-label="笑脸手工规划示意，蓝色为落笔，灰色虚线为提笔移动">
+<path d="M145 68H310L95 155" stroke="#8291a6" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+<g fill="#235ec5"><circle class="eye" cx="145" cy="68" r="12"/><circle class="eye right" cx="310" cy="68" r="12"/></g>
+<path class="arc" d="M95 155Q227.5 290 360 155" stroke="#235ec5" stroke-width="9" stroke-linecap="round" fill="none" pathLength="1"/><circle class="tip" r="6" fill="#d97706"/></svg>
+<figcaption>手工规划示意，虚线处提笔，蓝色处落笔。</figcaption><button class="minor" id="redraw">重放轨迹</button>
+</figure>
+<div class="copy"><div><h3>同一句“画一个笑脸”</h3><p>小组这次试画中，Astra 画出了笑脸，DeepSeek 没有完成。要判断原因，还得检查笔尖高度和实际轨迹。</p></div>
+<div><h3>多看一次，值得吗？</h3><p>抓积木要检查有没有夹住，画笑脸要检查笔尖是否接触纸面。NVIDIA 的 Astranomy 实验中，智能体成功率更高，推理成本也更高。</p></div>
+<div><h3 class="teal">下一步，教模型何时重新观察</h3><p>熟悉的动作交给局部策略。我们计划用强化学习，让模型学会何时重测、重试或停止。</p></div></div></div>
+<aside hidden data-cue="空格可重放示意。试画是单次观察。报告第 07 节引用的 Astranomy 是独立的外部研究。">换成画笑脸，这个问题就变成了，从左眼移到右眼时，笔尖有没有离开纸面？这次试画 Astra 完成了，DeepSeek 没完成。左边是轨迹示意。回到最开始那块挪了三厘米的积木。四次入盒有三次经历了重试，而重试也有成本。所以下一步，我们想把熟悉的动作交给局部策略，让模型学会什么时候该停下来，再看一眼。谢谢大家。</aside></section>
 </main>
-<footer><div class="row"><span>RUA-101</span><span>　方向键翻页　空格播放 / 暂停</span></div><div class="row"><button id="prev" aria-label="上一页">上一页</button><span id="count" class="mono"></span><button id="next" aria-label="下一页">下一页</button></div></footer>
-<div id="progress"></div><div id="notes" hidden><button id="dismiss">关闭</button><b></b><p></p><small></small></div>
-</div>
-<script>
-const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],slides=all('section'),notes=$('#notes');
-let index=0;
-const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-function redraw(){let s=$('.smile');s.classList.remove('draw');void s.offsetWidth;s.classList.add('draw')}
-function go(n){
- n=Math.max(0,Math.min(slides.length-1,n));if(n!==index)all('video').forEach(v=>v.pause());
- index=n; slides.forEach((s,i)=>s.hidden=i!==n);
- all('nav button').forEach((b,i)=>b.classList.toggle('on',i===(n===0?0:n<3?1:n<5?2:3)));
- $('#count').textContent=String(n+1).padStart(2,'0')+' / 0'+slides.length;
- $('#prev').disabled=n===0;$('#next').disabled=n===slides.length-1;
- $('#progress').style.width=(n+1)*100/slides.length+'%';
- const t=slides.slice(0,n).reduce((a,b)=>a+Number(b.dataset.s),0);
- $('#notes b').textContent=fmt(t)+' – '+fmt(t+Number(slides[n].dataset.s))+'　讲解参考';
- $('#notes p').textContent=slides[n].querySelector('aside').textContent;
- $('#notes small').textContent=slides[n].querySelector('video')?'按空格播放，边放边讲。':'';
- if(n===7)redraw();
- try{history.replaceState(null,'','#'+(n+1))}catch{}
+<footer><div class="flex"><b>RUA-101</b><span id="hint"></span></div><div class="flex"><button id="prev">上一页</button><span id="count"></span><button id="next">下一页</button></div></footer>
+<div id="bar"></div><div id="notes" hidden><button id="dismiss">关闭</button><b></b><p></p><small></small><a target="_blank" rel="noopener"></a></div>
+<div id="err" role="status" hidden>视频加载失败，请使用离线版，或按 R 重试。</div>
+</div><script>// SO-101 侧视机构示意改编自本项目 site/app.js
+function motor(x, y, r) {
+  return `<g transform="translate(${x} ${y}) scale(${r / 24})">
+    <circle r="25" fill="var(--face)"/><circle r="21" fill="var(--ink)"/><circle r="15" fill="white"/>
+    <circle r="10" fill="var(--side)"/><path d="M-4 0H4M0-4V4"/>
+    ${Array.from({ length: 8 }, (_, i) => `<circle cy="-18" r=".9" stroke="white" transform="rotate(${45 * i})"/>`).join('')}</g>`;
 }
-const parse=()=>go((Number.parseInt(location.hash.slice(1),10)||1)-1);
-window.onhashchange=parse;all('[data-jump]').forEach(b=>b.onclick=()=>go(+b.dataset.jump));
-$('#prev').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);$('#redraw').onclick=redraw;
+function arm(offset) {
+  return `<g class="mechanism" transform="translate(${offset} 244)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round" fill="var(--face)">
+  <ellipse cy="48" rx="96" ry="10" fill="var(--side)" stroke="none"/>
+  <path d="M-68 38L-53 27H46L65 38V47H-68Z"/><path fill="var(--ink)" d="M-68 40H65V47H-68Z"/>
+  <path d="M-48 34V5H-35V-26H20L38 5V34Z"/><path fill="var(--side)" d="M-48 5H38V27H-48Z"/>
+  <path fill="none" d="M-36 12H-25V20H-36ZM-21 12H-10V20H-21ZM-43 30H34"/>
+  <path fill="var(--ink)" d="M-30 1V-23L-18-30H19L30-16V19H-30Z"/>
+  <g class="elbow">
+    <path d="M-21 11L-38-14L-59-127L-49-152L-21-161L-3-153L16-24L23-6L12 11Z" fill="var(--side)"/>
+    <path d="M-23 0L-47-135L-32-158L-8-150L11-36L21-10Z"/>
+    <path d="M-17-34L-33-121L-17-126L-3-40Z" fill="url(#hatch)"/>
+    <path fill="none" d="M-42-18Q-79-52-65-108Q-63-143-42-144M-46-19Q-82-55-69-108Q-67-148-42-148"/>
+    <path d="M-48-88L2-97L5-83L-46-75Z" fill="var(--ink)"/>
+    <g transform="translate(-31 -139)">
+    <g class="forearm">
+    <path d="M-7-23L153-9L180 8L175 41L145 46L-10 19Z" fill="var(--ink)"/>
+    <path d="M-11-17L140-3L166 8L163 38L137 39L5 18Z"/>
+    <path d="M19 9L47-8L120 0L135 25Z" fill="var(--side)"/>
+    <path d="M50-6L67 15L93-1L112 21M38-11L137 0M21 15L133 32" fill="none"/>
+    <path d="M4-28Q48-50 92-23T161 5M4-32Q48-54 94-26T164 2" fill="none"/>
+    <path d="M79-20L86-19L85-9H78Z" fill="var(--ink)"/>
+    <g transform="translate(159 17) rotate(-27)">
+      <path d="M-18-13L20-19L32-2V52H-20Z" fill="var(--side)"/>
+      <rect x="-16" y="6" width="41" height="43" rx="5"/><path d="M-19 30H29V40H-19ZM-16 51H24V60H-16Z" fill="var(--ink)"/>
+      ${motor(0, 0, 18)}
+      <g transform="translate(5 60) rotate(27)">
+      <path d="M-17-8H19L23 18L15 40H-26V6Z"/>
+      <path d="M-24 25H-34V74H-21V55L-16 35ZM14 25L32 44V74H20V53L0 37Z" fill="var(--side)"/>
+      <path d="M-30 58H-21V74H-30ZM20 58H28V74H20Z" fill="var(--ink)"/>
+      ${motor(0, 22, 14)}
+      </g>
+    </g></g>${motor(0, 0, 24)}</g></g>${motor(0, 0, 24)}</g>`;
+}
+'use strict';
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)],slides=all('section'),notes=$('#notes');
+const scale=()=>document.documentElement.style.setProperty('--zoom',Math.min(innerWidth/1440,innerHeight/810));
+scale();window.addEventListener("resize",scale);new ResizeObserver(scale).observe(document.documentElement);
+let page=0, movie=0, timer=0;
+const offset=$('#offset'), elbow=$('#elbow');
+function setDistance(){
+ const delta=9*Number(offset.value);
+ $('#jaws').setAttribute('transform','translate('+delta+' 0)');
+ $('#jawLine').setAttribute('d','M478 145H'+(376+delta));
+ $('#distance').setAttribute('d','M241 268V287M241 278H'+(241+delta)+'V268');
+ $('#offsetText').textContent='偏移 '+Number(offset.value).toFixed(1)+' mm';
+ $('#offsetText').setAttribute('x',241+delta/2);
+}
+offset.oninput=setDistance;$('#resetOffset').onclick=()=>{offset.value=7.7;setDistance()};
+$('#arms').innerHTML='<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#618478" stroke-width="1"/></pattern></defs><path d="M20 292H930" stroke="#8997ae"/>'+arm(145)+arm(611)+'<rect x="747" y="253" height="38" width="38" rx="2" fill="#2867ca"/><path d="M375 158H550M540 149L550 158L540 167" stroke="#0f766e" stroke-width="3" fill="none"/><text x="463" y="138" text-anchor="middle" fill="#0f766e" font-size="24">相对位移</text>';
+function sync(){
+ all('.forearm').forEach((g,i)=>g.setAttribute('transform','rotate('+((Number(elbow.value)-35)*.23)+')'));
+}
+function sweep(){cancelAnimationFrame(timer);let t0=performance.now();
+ function tick(t){const u=Math.min(1,(t-t0)/3400);elbow.value=-5+40*Math.cos(2*Math.PI*u);sync();if(u<1)timer=requestAnimationFrame(tick)}
+ timer=requestAnimationFrame(tick)}
+sync();elbow.oninput=()=>{cancelAnimationFrame(timer);sync()};$('#follow').onclick=sweep;
+function changeBranch(held){
+ for(let b of [$('#empty'),$('#held')]){let on=(b.id==='held')===held;b.classList.toggle('chosen',on);b.setAttribute('aria-pressed',String(on))}
+ $('#action').innerHTML=held?'<h3 class="teal">移到盒口，再松爪</h3><p>确认蓝块随夹爪移动后，把它送到白盒上方。松爪、退开，再看蓝块是否留在盒内。</p>':'<h3 class="teal">退开，重新测量</h3><p>先张爪抬高，露出被挡住的蓝块。重新测量位置，再决定从哪里下探。</p>';
+}
+$('#empty').onclick=()=>changeBranch(false);$('#held').onclick=()=>changeBranch(true);
+function redraw(){const s=$('#smile');s.classList.remove('run');void s.offsetWidth;s.classList.add('run')}
+$('#redraw').onclick=redraw;
+const movies=()=>[...slides[page].querySelectorAll('video')];
+function play(v){if(!v)return;if(v.error)v.load();$('#err').hidden=true;v.play().catch(e=>{if(!v.closest('section').hidden&&e.name!=='AbortError')$('#err').hidden=false})}
+all('video').forEach(v=>{
+ v.onplay=()=>{if(v.closest('section').hidden){v.pause();return}$('#err').hidden=true;movie=movies().indexOf(v);all('video').forEach(w=>{if(w!==v)w.pause()})};
+ v.onended=()=>{if(!v.closest('section').hidden&&movies()[movie]===v&&movie+1<movies().length){const next=movies()[++movie];next.currentTime=0;play(next)}};
+ v.onerror=()=>{if(!v.closest('section').hidden)$('#err').hidden=false}
+});
+function perform(restart=false){
+ let m=movies();
+ if(m.length){
+  if(restart||m[movie].ended){m.forEach(v=>{v.pause();v.currentTime=0});movie=0}
+  if(m[movie].paused)play(m[movie]);else m[movie].pause();
+ }else switch(slides[page].id){
+  case 'geometry':offset.value=+offset.value?0:7.7;setDistance();break;
+  case 'pair':sweep();break;
+  case 'agent':changeBranch($('#empty').classList.contains('chosen'));break;
+  case 'smile':redraw();break;
+  default:go(page+2)
+ }
+}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function go(n){
+ n=Math.max(1,Math.min(slides.length,n));
+ if(n!==page+1){all('video').forEach(v=>{v.pause();if(v.readyState)v.currentTime=0});movie=0;cancelAnimationFrame(timer)}
+ page=n-1;
+ slides.forEach((s,i)=>s.hidden=i!==page);
+ const s=slides[page];
+ all('nav button').forEach((b,i)=>b.classList.toggle('active',i===(n===1?0:n<4?1:n<7?2:3)));
+ $('#count').textContent=String(n).padStart(2,'0')+' / '+slides.length;
+ $('#prev').disabled=n===1;$('#next').disabled=n===slides.length;
+ $('#bar').style.width=(n*100/slides.length)+'%';
+ const t=slides.slice(0,page).reduce((a,b)=>a+Number(b.dataset.sec),0);
+ const info=s.querySelector('aside');
+ $('#notes b').textContent=fmt(t)+' – '+fmt(t+Number(s.dataset.sec))+'　讲解参考';
+ $('#notes p').textContent=info.textContent;$('#notes small').textContent=info.dataset.cue;
+ $('#notes a').href='https://eai-course-2026.github.io/eai_project/story/index.html#'+s.dataset.ref;$('#notes a').textContent='对应报告章节 ↗';
+ $('#hint').textContent='方向键翻页　'+({motion:'空格连播两段 / 暂停　R 重播',geometry:'空格对比偏移',pair:'空格演示跟随',agent:'空格切换观察结果',smile:'空格重放轨迹'}[s.id]||(movies().length?'空格播放 / 暂停　R 重播':'F 全屏　N 讲稿'));
+ $('#err').hidden=!movies().some(v=>v.error);
+ if(s.id==='smile')redraw();
+ try{history.replaceState(null,'','#'+n)}catch{}
+}
+const parse=()=>go(parseInt(location.hash.slice(1),10)||1);
+window.onhashchange=parse;
+all('[data-to]').forEach(b=>b.onclick=()=>go(+b.dataset.to));
+$('#prev').onclick=()=>go(page);$('#next').onclick=()=>go(page+2);
 $('#noteBtn').onclick=()=>notes.hidden=!notes.hidden;$('#dismiss').onclick=()=>notes.hidden=true;
-$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.alert('请使用浏览器的全屏命令。')}};
-document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'退出全屏':'全屏';
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('请使用浏览器的全屏命令。')}};
+document.onfullscreenchange=()=>{scale();$('#full').textContent=document.fullscreenElement?'退出全屏':'全屏'};
 document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey||document.fullscreenElement?.tagName==='VIDEO')return;
- const v=slides[index].querySelector('video');let k=e.key.toLowerCase();
- if(['arrowright','pagedown','arrowdown'].includes(k))go(index+1);
- else if(['arrowleft','pageup','arrowup'].includes(k))go(index-1);
- else if(k==='home')go(0);else if(k==='end')go(7);
+ let k=e.key.toLowerCase();
+ if(e.target.tagName==='INPUT'&&['arrowleft','arrowright','arrowup','arrowdown','home','end'].includes(k))return;
+ if(['arrowright','pagedown','arrowdown'].includes(k))go(page+2);
+ else if(['arrowleft','pageup','arrowup'].includes(k))go(page);
+ else if(k==='home')go(1);else if(k==='end')go(slides.length);
  else if(k==='n')$('#noteBtn').click();else if(k==='f')$('#full').click();
  else if(k==='escape')notes.hidden=true;
- else if(k===' '&&v){if(v.paused)v.play().catch(()=>{});else v.pause()}
- else if(k===' '&&index===7)redraw();
- else if(k==='r'&&v){v.currentTime=0;v.play().catch(()=>{})}
+ else if(k===' ')perform();else if(k==='r'&&movies().length)perform(true);
  else return;e.preventDefault();e.stopPropagation()
 },true);
-let start;document.addEventListener('touchstart',e=>{start=e.target.tagName==='VIDEO'?null:e.touches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(start==null)return;const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>55)go(index-Math.sign(dx));start=null});
+all('input').forEach(r=>r.addEventListener('pointerup',()=>r.blur()));
+let start;document.addEventListener('touchstart',e=>{start=e.target.closest('video,input,button')?null:e.touches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(start==null)return;let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>55)go(page+1-Math.sign(dx));start=null});
 parse();
 </script></body></html>
