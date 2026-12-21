@@ -27,7 +27,24 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 #capture .legend span:first-child:before{background:var(--rust)}#capture .legend span:nth-child(2):before{background:var(--teal)}#capture .legend span:last-child:before{background:var(--blue)}.captureplot svg{font:22px var(--mono);fill:#475569}
 .datasets{border-top:1px solid var(--rule);padding-top:17px}.datasets div{display:flex;align-items:center;gap:26px;flex:1}.datasets div:last-child{flex:1.25}.datasets b{font-size:40px;color:var(--teal)}.datasets span{font-size:22px;line-height:1.5;color:#374151}
 #vla .panel{padding:25px 35px}#vla h3{margin:0;font-size:27px}#vla table{margin:0}#vla td,#vla th{padding:13px 20px}#vla tr:nth-child(2){background:#f5f8fb}#vla tbody tr:last-child{background:#fff}#vla th:not(:first-child),#vla td:not(:first-child){text-align:center}#vla td:not(:first-child){font:600 25px var(--mono)}#vla td:last-child{background:#eaf6f2;color:var(--teal)}#vla .wideNote b{min-width:180px}#vla .wideNote{padding-top:13px}
-#conclusion .takeaway{border-left:6px solid #0f766e;padding:17px 26px;background:#f0f8f7}#conclusion .takeaway h3{font-size:34px;margin:0 0 4px}#conclusion p:not(.meta){font-size:22px;line-height:1.48}.review{display:grid;grid-template-columns:1fr 1fr;column-gap:43px}.review h3{color:#0f766e;font-size:25px;margin:0}.review>div{padding:14px 0;border-bottom:1px solid var(--rule)}.review>div:nth-child(even) h3{color:#235ec5}.review b{display:block;font-size:24px;margin-bottom:7px}#conclusion .meta{text-align:center;font-size:19px}
+
+#capture .copy div+div{margin-top:12px;padding-top:12px}
+#capture .copy h3{margin-bottom:4px;font-size:25px}
+#capture .copy p{font-size:21px;line-height:1.42}
+#capture .datasets span{font-size:21px}#capture .datasets div{gap:20px}#capture .splitrow{gap:40px}
+#act .actname span:first-child{font-size:25px;font-weight:620;color:#182942}
+#act .actname strong{font-size:28px}#act .actname span:last-child{font-size:22px}
+#act .actparams{font-size:22px;line-height:1.5}#act .actparams b{color:var(--teal)}
+#vla .panel{padding:22px 35px}#vla .wideNote p{font-size:22px;line-height:1.42}#vla .wideNote{padding-top:13px}#vla .definition{font-size:19px;line-height:1.45}#vla td,#vla th{padding:11px 16px}
+#conclusion .findings{gap:0;padding:10px 36px 24px}
+.finding,.nextstudy{display:grid;grid-template-columns:182px 1fr;align-items:baseline;padding:0 24px;gap:4px}
+.finding{flex:1;align-content:center}
+.finding+.finding{border-top:1px solid var(--rule)}
+.finding b,.nextstudy b{font-size:25px;color:var(--teal)}
+.finding h3{font-size:29px;line-height:1.42;margin-bottom:7px}
+.finding p{font-size:21px;color:var(--sub);line-height:1.48}
+.nextstudy{padding-block:18px;background:#f0f5fc;border-radius:6px}
+.nextstudy b{color:var(--blue)}.nextstudy p{color:#24334e;font-size:23px;line-height:1.5}
 </style></head>
 <body><div id="deck"><header><nav aria-label="汇报章节">
 <button data-to="1">概览</button><button data-to="2">01 指令和示例跟随</button><button data-to="4">02 模仿学习</button><button data-to="9">03 Robot-Use Agent</button><button data-to="14">总结与展望</button></nav>
@@ -89,18 +106,20 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 <div class="panel col"><div class="splitrow"><figure class="captureplot">
 <h3>夹爪开度占标定行程的百分比</h3>
 <div class="legend"><span>示教输入</span><span>实际发送</span><span>执行臂回读</span></div><svg viewBox="0 0 630 274" role="img" aria-label="A 组第 46 号示教夹爪读数，示教输入快速下降，实际指令和回读下降较慢"><path d="M49 225H506" stroke="#d6dee7"/><text x="37" y="232" text-anchor="end">10</text><path d="M49 145H506" stroke="#d6dee7"/><text x="37" y="152" text-anchor="end">15</text><path d="M49 65H506" stroke="#d6dee7"/><text x="37" y="72" text-anchor="end">20</text><text x="54" y="260" text-anchor="middle">68</text><text x="142" y="260" text-anchor="middle">69</text><text x="230" y="260" text-anchor="middle">70</text><text x="318" y="260" text-anchor="middle">71</text><text x="406" y="260" text-anchor="middle">72</text><text x="494" y="260" text-anchor="middle">73</text><text x="544" y="260">帧号</text><g fill="#b54114"><polyline points="54,75.2 142,94.8 230,130.1 318,157.55 406,188.92 494,224.22" stroke="#b54114" stroke-width="3" fill="none"/><circle cx="54" cy="75.2" r="5"/><circle cx="142" cy="94.8" r="5"/><circle cx="230" cy="130.1" r="5"/><circle cx="318" cy="157.55" r="5"/><circle cx="406" cy="188.92" r="5"/><circle cx="494" cy="224.22" r="5"/><text x="517" y="233.22" font-weight="650">10.05</text></g><g fill="#0f766e"><polyline points="54,50.78 142,70.38 230,89.74 318,89.74 406,101.71 494,109.69" stroke="#0f766e" stroke-width="5" fill="none"/><circle cx="54" cy="50.78" r="5"/><circle cx="142" cy="70.38" r="5"/><circle cx="230" cy="89.74" r="5"/><circle cx="318" cy="89.74" r="5"/><circle cx="406" cy="101.71" r="5"/><circle cx="494" cy="109.69" r="5"/><text x="517" y="127.69" font-weight="650">17.21</text></g><g fill="#235ec5"><polyline points="54,57.82 142,57.82 230,57.82 318,61.81 406,69.79 494,81.76" stroke="#235ec5" stroke-width="3" fill="none"/><circle cx="54" cy="57.82" r="5"/><circle cx="142" cy="57.82" r="5"/><circle cx="230" cy="57.82" r="5"/><circle cx="318" cy="61.81" r="5"/><circle cx="406" cy="69.79" r="5"/><circle cx="494" cy="81.76" r="5"/><text x="517" y="81.76" font-weight="650">18.95</text></g></svg>
-<figcaption>A 组第 46 号示教，第 68 至 73 帧</figcaption></figure>
-<div class="copy"><div><h3>记录动作前的状态</h3><p>按 15 Hz 的目标频率，记录执行臂的五个关节和夹爪读数，以及顶视、腕视两路 640 × 480 图像。</p></div>
-<div><h3>用实际发出的指令做标签</h3><p>第 73 帧，示教输入为 10.05%，执行臂回读为 18.95%。训练要预测的是当时发给执行臂的目标值 <strong>17.21%</strong>。</p></div></div></div>
-<div class="datasets"><div><b>14 条</b><span>固定起点的蓝块示教<br>用于 ACT 真机抓放</span></div><div><b>50 条</b><span>红蓝各 25 条，分正前、近左两个位置<br>42 条训练，8 条留作离线评估</span></div></div></div>
-<aside hidden data-cue="指向绿色曲线末端。图来自 50 条中的一条。两批各自训练和评估，别把 50 条算进真机 ACT。">我们把每一拍的双视角图像和关节读数，配上实际发出的指令。看最后一帧，人已经把夹爪合到百分之十，执行臂收到的目标却是百分之十七。模型要学的是绿色这条线。我们有两批记录，五十条红蓝积木示教做离线对比，接下来这段真机演示用的是另外十四条。</aside></section>
+<figcaption>离线数据集中的一条蓝块示教，第 68 至 73 帧</figcaption></figure>
+<div class="copy">
+<div><h3>1　记录当时的画面和姿态</h3><p>采集目标为每秒 15 次。每次发指令前，记录顶视图、腕视图、执行臂五个关节的读数和夹爪开度。</p></div>
+<div><h3>2　配上同一时刻发出的指令</h3><p>看第 73 帧。示教臂开度为 10.05%，执行臂收到的目标是 <strong>17.21%</strong>，随后回读为 18.95%。模型要学的是绿色的指令。</p></div>
+<div><h3>3　把连续指令组成一段动作</h3><p>以图中 6 步为例，输入第 68 帧的画面和姿态，预测第 68 至 73 帧的指令。绿线只画了夹爪这一维。</p></div></div></div>
+<div class="datasets"><div><b>14 条</b><span><strong>真机抓放</strong>　蓝块起点固定<br>训练下一页演示的 ACT</span></div><div><b>50 条</b><span><strong>离线对比</strong>　红蓝各 25 条，分正前、近左两处<br>42 条用于训练，留出 8 条评估</span></div></div></div>
+<aside hidden data-cue="指向绿色曲线末端。图来自 50 条中的一条，只展示夹爪这一维。每条示教都是一次完整抓放。">一次抓放能拆出很多样本。拿图里的六步举例，给模型看第六十八帧的画面和姿态，让它预测接下来的指令。为什么学绿线？因为模型要学会给执行臂发什么命令。这张图来自五十条红蓝积木示教，下一页真机演示用的是另外十四条固定位置的示教。</aside></section>
 
 <section id="act" hidden data-sec="23" data-ref="policy-demo">
-<h2><span>02</span>经过 14 次示教，B 臂能自己把积木放进盒子</h2>
-<div class="panel col vidbox"><div class="row"><span>ACT 模仿学习　<strong>10,000 步训练</strong></span><span>固定起点，原速回放</span></div>
+<h2><span>02</span>用 14 条示教训练 ACT，机械臂能自主抓放</h2>
+<div class="panel col vidbox"><div class="row actname"><span><strong>ACT</strong>　Action Chunking with Transformers</span><span>根据双视角图像和关节状态，一次预测一段动作。</span></div>
 <video muted playsinline controls preload="auto" src="https://eai-course-2026.github.io/eai_project/media/b-act-10k-demo-30fps.mp4" aria-label="ACT 自主抓放，左顶视右腕视"></video>
-<div class="row"><span>左侧顶视看搬运路径，右侧腕视看夹爪闭合。</span><span class="teal">每段执行 30 步，提前 2 步计算下一段。</span></div></div>
-<aside hidden data-cue="讲到“人已经放手”时按空格。原速视频 16 秒，约第 9 秒抬起，第 14 秒入盒。">同一个起点，我们录了十四次示教，用 ACT 来学一段接一段的动作。现在人已经放手了。看右边，夹爪合拢，蓝块跟着抬起来了。再看左边，它把蓝块搬到了盒子上方。我们提前两步计算下一段，让动作连起来。那么，换个起点呢？</aside></section>
+<div class="row actparams"><span><b>训练</b>　每批 8 个样本　每段 50 步　更新 10,000 次</span><span><b>真机</b>　每段执行 30 步，剩 2 步时开始计算下一段</span></div></div>
+<aside hidden data-cue="开口时按空格。固定起点，原速 16 秒。左边顶视，右边腕视。第 9 秒左右抬起，第 14 秒左右入盒。">现在人已经放手了。ACT 用 Transformer 看两路图像和关节状态，一次预测五十步动作。看右边，蓝块抬起来了。真机每段执行三十步，提前两步算下一段。再看左边，蓝块已经进盒了。换个起点呢？</aside></section>
 
 <section id="shift" hidden data-sec="22" data-ref="policy-eval">
 <h2><span>02</span>泛化性与局限：蓝块挪开 3 厘米，3 次都没抓住</h2>
@@ -114,12 +133,13 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 
 <section id="vla" hidden data-sec="24" data-ref="results">
 <h2><span>02</span>加上语言指令后，VLA 能适应新情况吗？</h2>
-<div class="panel col"><div class="row"><h3>离线回放 · 用 8 条留出的示教预测接下来 6 步</h3><span class="meta">平均绝对误差，单位为标定百分点，越低越好</span></div>
-<table><thead><tr><th>预测方式</th><th>六轴整体 · 158 个窗口</th><th>夹爪开合变化时 · 46 个窗口</th></tr></thead>
+<div class="panel col"><div class="row"><h3>离线回放 · 从留出的 8 条示教中抽取 158 段，每段连续 6 步</h3><span class="meta">平均绝对误差越低，越接近示教</span></div>
+<table><thead><tr><th>预测方式</th><th>全部 158 段 · 六轴误差</th><th>开合变化明显的 46 段 · 夹爪误差</th></tr></thead>
 <tbody><tr><td>保持当前姿态</td><td>2.23</td><td>3.01</td></tr><tr><td>ACT　10,000 步</td><td>2.32</td><td>1.79</td></tr><tr><td>SmolVLA　300 步</td><td>3.58</td><td>2.58</td></tr></tbody></table>
-<div class="wideNote"><b class="teal">SmolVLA</b><p>模型同时读取图像、关节状态和任务文字。夹爪开合时，它比保持不动更接近示教。各模型训练步数不同，离线误差也无法衡量真机入盒率。</p></div>
-<div class="wideNote"><b class="blue">Galaxea G0.5</b><p>我们用本工位示教微调了这个视觉语言动作模型。小规模试验中，它有时能按指令行动，但表现不稳定，暂时看不出泛化能力有所提升。</p></div></div>
-<aside hidden data-cue="SmolVLA 是离线回放。Galaxea G0.5 是另一项微调观察，没有公布成功率。两项均未单独检验语言输入的贡献。">视觉语言动作模型还会读任务指令。看最右一列，夹爪需要开合时，SmolVLA 比保持不动更接近示教。但离线预测接近，不代表真机能抓住。我们还微调过 Galaxea，指令遵循不稳定。于是我们让模型换个角色，来决定下一步怎么做。</aside></section>
+<p class="meta definition">每个窗口是一段连续 6 步的动作。其中 46 段的夹爪目标开度在第 1 步和第 6 步之间相差至少 2 个百分点。表中误差单位为标定百分点。</p>
+<div class="wideNote"><b class="teal">SmolVLA</b><p>夹爪明显开合时，SmolVLA 比保持不动更接近示教。两种模型的训练步数不同，离线误差也无法衡量真机入盒率。</p></div>
+<div class="wideNote"><b class="blue">Galaxea G0.5</b><p>用本工位的示教微调后，模型有时能按指令行动。小规模试验中，指令遵循仍不稳定，未观察到明确的泛化改善。</p></div></div>
+<aside hidden data-cue="第 1 步到第 6 步比较的是指令开度。46 段包含在 158 段里。Galaxea 的试做没有公布成功率。">视觉语言动作模型还会读任务指令。我们从八条示教里选出一百五十八个片段，每段六步。其中四十六段，夹爪开合很明显。看右边，这时 SmolVLA 比保持不动更接近示教。但离线表现好，真机未必抓得住。我们微调过的 Galaxea 听指令也还不稳定。</aside></section>
 
 <section id="agent" hidden data-sec="22" data-ref="guide">
 <h2><span>03</span>如何增加泛化性：Robot-Use Agent</h2>
@@ -176,19 +196,16 @@ h3{font-size:30px;line-height:1.43;font-weight:660;margin-bottom:8px}p{font-size
 <aside hidden data-cue="轨迹为手工规划示意。试画结果来自组内描述，未找到对应实拍。">画笑脸也一样。笔尖有没有离开纸面，需要检查。这次试画 Astra 完成了，DeepSeek 没完成。这里放的是轨迹示意。</aside></section>
 <section id="conclusion" hidden data-sec="27" data-ref="outlook">
 <h2><span>04</span>总结与展望</h2>
-<div class="panel col">
-<div class="takeaway"><h3>蓝块换了位置，机械臂就得重新判断抓取点。</h3><p>ACT 在熟悉的位置能连续完成抓放。换到不同起点后，我们尝试让模型调用工具，先定位，再根据结果纠偏。</p></div>
-<div class="review"><div><h3>这次学到了什么</h3></div><div><h3>下一步怎么验证</h3></div>
-<div><b>ACT 原位 9/9，偏移后 0/3</b><p>单一起点的示教没有覆盖位置变化。</p></div>
-<div><b>补采多个起点的示教</b><p>沿用相同的三个偏移位置，对照单点训练的结果。</p></div>
-<div><b>DeepSeek 基础工具 0/9，完整工具 4/9</b><p>四次成功中三次经历重试，最慢一局用了 803 秒。</p></div>
-<div><b>让模型学会何时重试</b><p>先测试模型定位、ACT 抓取的分工，再用强化学习探索何时重测、重试或停止。</p></div></div>
-<p class="meta">两项实验的起点和规则不同，成功率仅在各自实验内比较。　　谢谢大家</p></div>
-<aside hidden data-cue="回扣开场的 3 厘米。联合调度 ACT 和智能体强化学习是下一步计划。">回到开场那三厘米。固定位置的抓放，机械臂已经能学会。位置变了，它还需要重新定位，抓空了要能重试。下一步，我们想在同一组偏移位置比较两种办法，多采几个位置的示教，或者让模型先定位、再交给 ACT 抓取。最后再让模型学会什么时候值得重试。谢谢大家。</aside></section>
+<div class="panel col findings">
+<div class="finding"><b>模仿学习</b><div><h3>ACT 能稳定复现固定起点的抓放，但没能适应蓝块的位置变化。</h3><p>原位 9 次有效试验全部入盒。向左、向右、向前各挪 3 厘米后，3 次都没抓住。</p></div></div>
+<div class="finding"><b>工具与泛化</b><div><h3>有了测量、定位和纠偏工具，DeepSeek 在三个起点都成功过。</h3><p>每局最多 50 条命令。基础工具组 9 局均未成功，完整工具组 9 局成功 4 局。</p></div></div>
+<div class="finding"><b>重试成本</b><div><h3>首次抓空后仍能完成任务，但重试的几局耗时更长。</h3><p>4 次成功里有 3 次经历重试，耗时 521 至 803 秒。首次就抓住的一局用时 232 秒。</p></div></div>
+<div class="nextstudy"><b>未来展望</b><p>在相同的偏移位置，比较多位置示教和“模型先定位、ACT 再抓取”两种方案。进一步用强化学习训练模型判断何时重测、重试或停止。</p></div></div>
+<aside hidden data-cue="回扣开场的 3 厘米。多位置示教、联合调度 ACT 和智能体强化学习都是下一步计划。">回到开场那三厘米。ACT 学会了固定起点的抓放，换了位置却抓空了。配上测量和纠偏工具，DeepSeek 在三个起点都成功过，但重试很花时间。下一步，我们想比较多位置示教和模型先定位再交给 ACT 抓取这两种方案，也想让模型学会什么时候值得重试。谢谢大家。</aside></section>
 </main>
-<footer><div class="flex"><b>RUA-101</b><span id="hint"></span></div><div class="flex"><button id="prev">上一页</button><span id="count"></span><button id="next">下一页</button></div></footer>
+<footer><div class="flex"><b>RUA-101</b></div><div class="flex"><button id="prev">上一页</button><span id="count"></span><button id="next">下一页</button></div></footer>
 <div id="bar"></div><div id="notes" hidden><button id="dismiss">关闭</button><b></b><p></p><small></small><a target="_blank" rel="noopener"></a></div>
-<div id="err" role="status" hidden>视频加载失败，请使用离线版，或按 R 重试。</div>
+<div id="err" role="status" hidden>视频加载失败，请使用离线版，或重试。</div>
 </div><script>// SO-101 侧视机构示意改编自本项目 site/app.js
 function motor(x, y, r) {
   return `<g transform="translate(${x} ${y}) scale(${r / 24})">
@@ -295,7 +312,6 @@ function go(n){
  $('#notes b').textContent=fmt(t)+' – '+fmt(t+Number(s.dataset.sec))+'　讲解参考';
  $('#notes p').textContent=info.textContent;$('#notes small').textContent=info.dataset.cue;
  $('#notes a').href='https://eai-course-2026.github.io/eai_project/story/index.html#'+s.dataset.ref;$('#notes a').textContent='对应报告章节 ↗';
- $('#hint').textContent='方向键翻页　'+({motion:'空格连播两段 / 暂停　R 重播',geometry:'空格对比偏移',pair:'空格演示跟随',agent:'空格切换观察结果',smile:'空格重放轨迹'}[s.id]||(movies().length?'空格播放 / 暂停　R 重播':'F 全屏　N 讲稿'));
  $('#err').hidden=!movies().some(v=>v.error);
  if(s.id==='smile')redraw();
  try{history.replaceState(null,'','#'+n)}catch{}
